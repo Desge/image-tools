@@ -6,14 +6,20 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "clean": "rm -rf .next out",
+    "prebuild": "node scripts/generate-og-images.mjs",
+    "clean": "rm -rf .next out public/og-image*.png public/og-image*.svg",
     "reload": "npm run clean && npm run build",
     "serve": "npx serve@latest out -p 8080",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "bash scripts/deploy.sh",
+    "deploy:force": "bash scripts/deploy.sh --force",
+    "deploy:dry": "bash scripts/deploy.sh --dry-run"
   },
   "dependencies": {
+    "heic2any": "^0.0.4",
     "jszip": "^3.10.1",
     "next": "16.2.6",
+    "playwright": "^1.60.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

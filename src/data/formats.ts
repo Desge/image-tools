@@ -18,6 +18,7 @@ export const FORMATS: FormatInfo[] = [
   { id: 'gif', name: 'GIF', extension: '.gif', mimeType: 'image/gif', description: 'Graphics Interchange Format — supports animation', category: 'legacy' },
   { id: 'svg', name: 'SVG', extension: '.svg', mimeType: 'image/svg+xml', description: 'Scalable Vector Graphics — XML-based, infinitely scalable', category: 'vector' },
   { id: 'ico', name: 'ICO', extension: '.ico', mimeType: 'image/x-icon', description: 'Icon format — used for favicons, supports multiple sizes', category: 'icon' },
+  { id: 'heic', name: 'HEIC', extension: '.heic', mimeType: 'image/heic', description: 'High Efficiency Image Container — Apple\'s default photo format, HEVC-based', category: 'modern' },
 ];
 
 // 有效的转换对（排除相同格式、排除无意义的转换）
@@ -30,6 +31,8 @@ function generateConversionPairs(): { from: FormatInfo; to: FormatInfo; slug: st
       // 跳过矢量→矢量和图标→图标（通常不太被搜索）
       if (from.category === 'vector' && to.category === 'vector') continue;
       if (from.category === 'icon' && to.category === 'icon') continue;
+      // HEIC 不能作为输出格式（浏览器 Canvas 不支持输出 HEIC）
+      if (to.id === 'heic') continue;
 
       pairs.push({ from, to, slug: `${from.id}-to-${to.id}` });
     }

@@ -84,7 +84,8 @@ export async function resizeImage(
   targetWidth: number,
   targetHeight: number,
   maintainAspect = true,
-  outputFormat: ImageFormat = 'image/png'
+  outputFormat: ImageFormat = 'image/png',
+  quality = 0.92
 ): Promise<{ blob: Blob; canvas: HTMLCanvasElement }> {
   const img = await fileToImage(file);
   let w = targetWidth;
@@ -97,7 +98,7 @@ export async function resizeImage(
   }
 
   const canvas = drawImageToCanvas(img, w, h);
-  const blob = await canvasToBlob(canvas, outputFormat);
+  const blob = await canvasToBlob(canvas, outputFormat, quality);
   return { blob, canvas };
 }
 
@@ -230,6 +231,49 @@ function averageColor(pixels: [number, number, number][]): [number, number, numb
 
 function rgbToHex([r, g, b]: [number, number, number]): string {
   return '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('');
+}
+
+/** 颜色调色板去重 — 按 RGB 欧几里得距离合并相似色 */
+export function dedupePalette(
+  colors: { hex: string; rgb: [number, number, number] }[],
+  threshold = 36
+): { hex: string; rgb: [number, number, number] }[] {
+  if (colors.length <= 1) return colors;
+
+  const groups: { hex: string; rgb: [number, number, number] }[][] = [];
+
+  for (const c of colors) {
+    let placed = false;
+    for (const group of groups) {
+      const dist = colorDistance(c.rgb, group[0].rgb);
+      if (dist < threshold) {
+        group.push(c);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) groups.push([c]);
+  }
+
+  return groups.map((group) => {
+    if (group.length === 1) return { hex: group[0].hex, rgb: group[0].rgb };
+    let r = 0, g = 0, b = 0;
+    for (const { rgb } of group) { r += rgb[0]; g += rgb[1]; b += rgb[2]; }
+    const avg: [number, number, number] = [
+      Math.round(r / group.length),
+      Math.round(g / group.length),
+      Math.round(b / group.length),
+    ];
+    return { hex: rgbToHex(avg), rgb: avg };
+  });
+}
+
+function colorDistance(a: [number, number, number], b: [number, number, number]): number {
+  return Math.sqrt(
+    (a[0] - b[0]) ** 2 +
+    (a[1] - b[1]) ** 2 +
+    (a[2] - b[2]) ** 2
+  );
 }
 
 /** 格式化文件大小 */

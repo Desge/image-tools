@@ -14,6 +14,7 @@ export interface Translations {
     upload: string;
     download: string;
     processing: string;
+    loading: string;
     original: string;
     result: string;
     change: string;
@@ -31,6 +32,7 @@ export interface Translations {
     copyBtn: string;
     seoTitleSuffix: string;
     seoDescription: string;
+    breadcrumbTools: string;
   };
 
   // 导航
@@ -48,7 +50,7 @@ export interface Translations {
   // 首页
   home: {
     title: string;
-    subtitle: string;
+    tagline: string;
     privacyLine1: string;
     privacyLine2: string;
     privacyLine3: string;
@@ -59,6 +61,12 @@ export interface Translations {
     categoryCompress: string;
     categoryGenerate: string;
     categoryUtility: string;
+    subtitle: string;
+  };
+
+  // 页脚
+  footer: {
+    alsoTry: string;
   };
 
   // 工具页通用
@@ -98,6 +106,7 @@ export interface Translations {
       uploadDifferent: string;
       downloadBtn: string;
       batchThumbnail: string;
+      downloadAll: string;
     };
     resize: {
       title: string;
@@ -114,7 +123,10 @@ export interface Translations {
       lockAspectTitle: string;
       resizedLabel: string;
       formatLabel: string;
+      qualityLabel: string;
       changeImage: string;
+      compareLabel: string;
+      originalLabel: string;
     };
     crop: {
       title: string;
@@ -138,6 +150,9 @@ export interface Translations {
       flipV: string;
       formatLabel: string;
       changeImage: string;
+      reset: string;
+      originalLabel: string;
+      resultLabel: string;
     };
     watermark: {
       title: string;
@@ -161,6 +176,20 @@ export interface Translations {
       imagesLoaded: string;
       clearAll: string;
       changeImage: string;
+      addLayer: string;
+      colorLabel: string;
+      rotationLabel: string;
+      positions: {
+        topLeft: string;
+        topCenter: string;
+        topRight: string;
+        centerLeft: string;
+        center: string;
+        centerRight: string;
+        bottomLeft: string;
+        bottomCenter: string;
+        bottomRight: string;
+      };
     };
     colorPalette: {
       title: string;
@@ -170,6 +199,9 @@ export interface Translations {
       downloadPalette: string;
       copyHex: string;
       changeImage: string;
+      deduplicate: string;
+      tolerance: string;
+      colorsCount: string;
     };
     faviconGenerator: {
       title: string;
@@ -241,8 +273,55 @@ export interface Translations {
       noExifData: string;
       noExifLabel: string;
       downloadBtn: string;
+      downloadAll: string;
       clearAll: string;
       changeImage: string;
+      imagesCount: string;
+    };
+    collage: {
+      title: string;
+      description: string;
+      longDescription: string;
+      keywords: string[];
+      templateLabel: string;
+      spacingLabel: string;
+      bgColorLabel: string;
+      noImagesLabel: string;
+      addImages: string;
+      exportBtn: string;
+    };
+    svgEditor: {
+      title: string;
+      description: string;
+      longDescription: string;
+      keywords: string[];
+      uploadLabel: string;
+      codeEditor: string;
+      preview: string;
+      formatBtn: string;
+      minify: string;
+      fillColor: string;
+      strokeColor: string;
+      strokeWidth: string;
+      exportSvg: string;
+      exportPng: string;
+      width: string;
+      chars: string;
+      dragHint: string;
+      addText: string;
+      addImage: string;
+      imageLoaded: string;
+      deleteSelected: string;
+      updateSelected: string;
+      shapes: {
+        rect: string;
+        circle: string;
+        line: string;
+        ellipse: string;
+        path: string;
+        text: string;
+        image: string;
+      };
     };
   };
 
@@ -265,6 +344,7 @@ export interface Translations {
       gif: string;
       svg: string;
       ico: string;
+      heic: string;
     };
   };
 
@@ -275,4 +355,22 @@ export interface Translations {
     formats: { q: string; a: string };
     batch: { q: string; a: string };
   };
+
+  // 指南
+  guides: {
+    meta: {
+      title: string;
+      description: string;
+    };
+    'how-to-compress-images': GuideContent;
+    'how-to-convert-png-to-jpg': GuideContent;
+    'how-to-remove-exif': GuideContent;
+  };
+}
+
+export interface GuideContent {
+  title: string;
+  description: string;
+  keywords: string[];
+  content: string;
 }

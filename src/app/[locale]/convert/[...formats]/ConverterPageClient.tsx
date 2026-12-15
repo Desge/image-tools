@@ -24,6 +24,8 @@ export function ConverterPageClient({ t, locale, from, to, allPairs }: Props) {
       <nav className="mb-6 text-sm" style={{ color: 'var(--text-tertiary)' }}>
         <Link href={`/${locale}`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.home}</Link>
         <span className="mx-2">/</span>
+        <Link href={`/${locale}/convert`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.convert}</Link>
+        <span className="mx-2">/</span>
         <span style={{ color: 'var(--text-primary)' }}>{from.name} → {to.name}</span>
       </nav>
 

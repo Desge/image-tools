@@ -187,11 +187,11 @@ export function ImageCropper({ t }: { t?: Translations } = {}) {
 
   return (
     <div className="space-y-6">
-      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} />}
+      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} t={t} />}
       {file && img && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-600 dark:text-gray-400">{file.name} · {formatFileSize(file.size)}</span>
+            <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{file.name} · {formatFileSize(file.size)}</span>
             <button onClick={() => { setFile(null); setImg(null); setResultBlob(null); }} className="text-sm text-blue-600 hover:underline">{t?.tools.crop.changeImage ?? '← Change'}</button>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -203,7 +203,8 @@ export function ImageCropper({ t }: { t?: Translations } = {}) {
             ))}
           </div>
           <canvas ref={canvasRef} width={displaySize.w} height={displaySize.h}
-            className="max-w-full border border-gray-200 dark:border-gray-700 rounded-xl cursor-crosshair"
+            className="max-w-full rounded-xl cursor-crosshair"
+            style={{ border: '1px solid var(--border-primary)' }}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={() => setDragging(null)}

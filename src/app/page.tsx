@@ -18,11 +18,22 @@ export default function RootPage() {
         dangerouslySetInnerHTML={{
           __html: `
             (function() {
-              var lang = navigator.language || navigator.userLanguage || '';
-              var locale = lang.split('-')[0];
               var supported = ['en','zh','es','ja','fr','de','pt','ko','ru','ar','hi','it'];
-              var target = supported.indexOf(locale) !== -1 ? '/' + locale + '/' : '/en/';
-              window.location.replace(target);
+              var target = 'en';
+              // L0: 共享 cookie（跨子域语言偏好）— 最高优先级
+              var m = document.cookie.match('(^|;)\\\\s*toolconv_lang\\\\s*=\\\\s*([^;]+)');
+              if (m && supported.indexOf(m[2]) !== -1) target = m[2];
+              // L1: localStorage
+              if (target === 'en') {
+                try { var s = localStorage.getItem('toolconv_lang'); if (s && supported.indexOf(s) !== -1) target = s; } catch(e) {}
+              }
+              // L2: navigator.language
+              if (target === 'en') {
+                var lang = navigator.language || navigator.userLanguage || '';
+                var locale = lang.split('-')[0];
+                if (supported.indexOf(locale) !== -1) target = locale;
+              }
+              window.location.replace('/' + target + '/');
             })();
           `,
         }}

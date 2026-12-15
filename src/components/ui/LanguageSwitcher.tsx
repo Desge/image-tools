@@ -21,6 +21,11 @@ export function LanguageSwitcher() {
   }, []);
 
   const switchTo = (code: string) => {
+    // 写入共享 cookie（所有 toolconv.com 子域可读取）
+    try {
+      localStorage.setItem('toolconv_lang', code);
+      document.cookie = `toolconv_lang=${code};domain=.toolconv.com;path=/;max-age=31536000;SameSite=Lax`;
+    } catch { /* ignore */ }
     const path = window.location.pathname.replace(`/${currentLocale}`, `/${code}`);
     router.push(path);
     setOpen(false);

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import type { ToolMeta } from '@/lib/types';
 import type { Translations } from '@/i18n';
+import { AdBanner } from '@/components/ads/AdBanner';
 
 interface HomePageClientProps {
   t: Translations;
@@ -24,6 +25,8 @@ function getToolTranslations(t: Translations, slug: string) {
     base64: t.tools.base64,
     'instagram-grid': t.tools.instagramGrid,
     'remove-exif': t.tools.removeExif,
+    collage: t.tools.collage,
+    'svg-editor': t.tools.svgEditor,
   };
   return map[slug] || { title: '', description: '', longDescription: '' };
 }
@@ -66,6 +69,27 @@ export function HomePageClient({ t, locale, grouped, popularConversions }: HomeP
         </div>
       </section>
 
+      {/* 广告位 - 首页横幅 */}
+      <AdBanner slot="3333333333" format="horizontal" className="mb-8" />
+
+      {/* Guides 快捷入口 */}
+      <section className="mb-12">
+        <div className="p-6 rounded-xl border text-center" style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
+          <Link
+            href={`/${locale}/guides`}
+            className="inline-flex items-center gap-3 text-lg font-semibold hover:underline"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            <span>📖</span>
+            <span>{t.guides.meta.title}</span>
+            <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>→</span>
+          </Link>
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {t.guides.meta.description}
+          </p>
+        </div>
+      </section>
+
       {/* 工具分类 */}
       <div className="space-y-12">
         {grouped.map((group) => (
@@ -80,7 +104,7 @@ export function HomePageClient({ t, locale, grouped, popularConversions }: HomeP
                   <Link
                     key={tool.slug}
                     href={`/${locale}/tools/${tool.slug}`}
-                    className="group p-5 rounded-xl border transition-all"
+                    className="group p-5 rounded-xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
                     style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}
                   >
                     <h3 className="text-base font-semibold group-hover:underline" style={{ color: 'var(--text-primary)' }}>

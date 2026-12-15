@@ -13,6 +13,8 @@ export interface ToolMeta {
   keywords: string[];
   /** 工具类别 */
   category: 'compress' | 'convert' | 'edit' | 'generate' | 'utility';
+  /** 工具图标（emoji 或 icon 标识），用于卡片展示 */
+  icon: string;
   /** 支持的输入格式 */
   inputFormats: string[];
   /** 支持的输出格式 */

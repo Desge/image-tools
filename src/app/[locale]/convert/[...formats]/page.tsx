@@ -7,6 +7,11 @@ import { ConverterPageClient } from './ConverterPageClient';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://image.toolconv.com';
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE_DARK = `${SITE_URL}/og-image-dark.png`;
+const OG_MEDIA = [
+  { url: OG_IMAGE, width: 1200, height: 630 },
+  { url: `${OG_IMAGE_DARK}?theme=dark`, width: 1200, height: 630 },
+];
 
 export function generateStaticParams() {
   const params: { locale: string; formats: string[] }[] = [];
@@ -46,13 +51,13 @@ export async function generateMetadata({
       siteName: 'ImageTools',
       url: `${SITE_URL}/${locale}/convert/${slug}/`,
       type: 'website',
-      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+      images: OG_MEDIA,
     },
     twitter: {
       card: 'summary_large_image',
       title: `${pair.from.name} ${t.converter.title} ${pair.to.name} — ${t.common.seoTitleSuffix}`,
       description: t.common.seoDescription,
-      images: [OG_IMAGE],
+      images: [OG_IMAGE, `${OG_IMAGE_DARK}?theme=dark`],
     },
   };
 }
@@ -82,8 +87,8 @@ export default async function LocaleConverterPage({
     { question: t.faq.formats.q, answer: t.faq.formats.a },
   ]);
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: 'ImageTools', url: `/${locale}` },
-    { name: `${pair.from.name} ${t.converter.title} ${pair.to.name}`, url: `/${locale}/convert` },
+    { name: t.common.siteName, url: `/${locale}` },
+    { name: t.nav.convert, url: `/${locale}/convert` },
     { name: `${pair.from.name} ${t.converter.title} ${pair.to.name}`, url: `/${locale}/convert/${slug}` },
   ]);
 

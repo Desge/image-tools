@@ -4,7 +4,7 @@ import { useState, useCallback, useMemo } from 'react';
 import { FileDropzone } from '@/components/ui/FileDropzone';
 import { DownloadButton } from '@/components/ui/DownloadButton';
 import { formatFileSize } from '@/lib/canvas-utils';
-import JSZip from 'jszip';
+import { downloadAsZip } from '@/lib/zip';
 import type { Translations } from '@/i18n';
 
 export function InstagramGridMaker({ t }: { t?: Translations } = {}) {
@@ -53,18 +53,15 @@ export function InstagramGridMaker({ t }: { t?: Translations } = {}) {
   }, [file, layout]);
 
   const downloadAll = useCallback(async () => {
-    const zip = new JSZip();
-    tiles.forEach((t) => zip.file(`instagram-tile-${t.idx}.jpg`, t.blob));
-    const z = await zip.generateAsync({ type: 'blob' });
-    const url = URL.createObjectURL(z);
-    const a = document.createElement('a'); a.href = url; a.download = 'instagram-grid.zip';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    await downloadAsZip(
+      tiles.map((t) => ({ name: `instagram-tile-${t.idx}.jpg`, blob: t.blob })),
+      'instagram-grid.zip'
+    );
   }, [tiles]);
 
   return (
     <div className="space-y-6">
-      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} hint={t?.tools.instagramGrid.dropHint ?? 'Select a large image. Best results: square or portrait, high resolution.'} />}
+      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} hint={t?.tools.instagramGrid.dropHint ?? 'Select a large image. Best results: square or portrait, high resolution.'} t={t} />}
       {file && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">

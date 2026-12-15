@@ -11,6 +11,7 @@ const en: Translations = {
     upload: 'Upload',
     download: 'Download',
     processing: 'Processing...',
+    loading: 'Loading...',
     original: 'Original',
     result: 'Result',
     change: '← Change',
@@ -28,6 +29,7 @@ const en: Translations = {
     copyBtn: '📋 Copy',
     seoTitleSuffix: 'Free Online, No Upload | ImageTools',
     seoDescription: 'Free online image tools — compress, convert, resize, crop. 100% browser-side, zero upload, no signup.',
+    breadcrumbTools: 'Tools',
   },
   nav: {
     home: 'Home',
@@ -41,6 +43,7 @@ const en: Translations = {
   },
   home: {
     title: 'Free Online Image Tools',
+    tagline: '',
     subtitle: '100% browser-side. Zero upload. No signup.\nCompress, convert, resize, crop — all in your browser, instantly.',
     privacyLine1: '🔒 100% Private — files never leave your device',
     privacyLine2: '⚡ Instant — no upload, no wait',
@@ -53,6 +56,9 @@ const en: Translations = {
     categoryGenerate: '✨ Generate Tools',
     categoryUtility: '🔧 Utility Tools',
   },
+  footer: {
+    alsoTry: 'Also try:',
+  },
   toolPage: {
     relatedTools: 'Related Tools',
     allImageTools: 'All Image Tools',
@@ -60,8 +66,8 @@ const en: Translations = {
     dropHere: 'Drop images here or click to browse',
     dropHint: 'JPG, PNG, WebP, AVIF, HEIC — up to 50MB each',
     uploadDifferent: '← Upload a different image',
-    comingSoon: '🚧 This tool is coming soon',
-    comingSoonDesc: "We're building it. Check back soon!",
+    comingSoon: 'Tool unavailable',
+    comingSoonDesc: 'This tool is not available in this version. Choose an available image tool from the list.',
     formatInput: 'Input',
     formatOutput: 'Output',
     quality: 'Quality',
@@ -87,6 +93,7 @@ const en: Translations = {
       uploadDifferent: '← Upload a different image',
       downloadBtn: 'Download',
       batchThumbnail: 'Batch Thumbnail',
+      downloadAll: 'Download All (ZIP)',
     },
     resize: {
       title: 'Image Resizer',
@@ -103,7 +110,10 @@ const en: Translations = {
       lockAspectTitle: 'Lock aspect ratio',
       resizedLabel: 'Resized',
       formatLabel: 'Format',
+      qualityLabel: 'Quality',
       changeImage: '← Change',
+      compareLabel: 'Compare with original',
+      originalLabel: 'Original',
     },
     crop: {
       title: 'Image Cropper',
@@ -127,6 +137,9 @@ const en: Translations = {
       flipV: '↕ Flip V',
       formatLabel: 'Format',
       changeImage: '← Change',
+      reset: '↺ Reset',
+      originalLabel: 'Original',
+      resultLabel: 'Result',
     },
     watermark: {
       title: 'Add Watermark to Image',
@@ -150,6 +163,20 @@ const en: Translations = {
       imagesLoaded: 'image(s) loaded',
       clearAll: '← Clear',
       changeImage: '← Change',
+      addLayer: 'Add',
+      colorLabel: 'Color',
+      rotationLabel: 'Rotation',
+      positions: {
+        topLeft: 'Top Left',
+        topCenter: 'Top Center',
+        topRight: 'Top Right',
+        centerLeft: 'Center Left',
+        center: 'Center',
+        centerRight: 'Center Right',
+        bottomLeft: 'Bottom Left',
+        bottomCenter: 'Bottom Center',
+        bottomRight: 'Bottom Right',
+      },
     },
     colorPalette: {
       title: 'Color Palette Extractor',
@@ -159,6 +186,9 @@ const en: Translations = {
       downloadPalette: 'Download Palette (PNG)',
       copyHex: 'Copy HEX',
       changeImage: '← Change',
+      deduplicate: 'Deduplicate',
+      tolerance: 'Tolerance',
+      colorsCount: 'colors',
     },
     faviconGenerator: {
       title: 'Favicon Generator',
@@ -230,8 +260,55 @@ const en: Translations = {
       noExifData: 'No EXIF data detected',
       noExifLabel: 'No EXIF data',
       downloadBtn: 'Download',
+      downloadAll: 'Download All (ZIP)',
       clearAll: '← Clear',
       changeImage: '← Change',
+      imagesCount: '{count} image(s)',
+    },
+    collage: {
+      title: 'Image Collage Maker',
+      description: 'Combine multiple photos into a beautiful collage grid. Choose 2, 3, 4, 6, 9-grid, or custom templates. Free online, no upload.',
+      longDescription: 'Create stunning photo collages right in your browser. Upload multiple images, arrange them by drag and drop, and choose from common grid templates including 6-grid, 9-grid, and custom rows and columns. Adjust spacing, background color, and export as PNG, JPG, or WebP. All processing happens locally — your images never leave your device.',
+      keywords: ['photo collage maker', 'image collage online', 'collage maker', 'picture collage', 'photo grid maker', 'combine images online', '9 grid collage', 'custom collage maker'],
+      templateLabel: 'Template',
+      spacingLabel: 'Spacing',
+      bgColorLabel: 'Background',
+      noImagesLabel: 'Add images to see preview',
+      addImages: '+ Add Images',
+      exportBtn: 'Export',
+    },
+    svgEditor: {
+      title: 'SVG Editor',
+      description: 'Edit SVG files online with code editor and preview. Add shapes, customize colors, export as SVG or PNG. Free browser-side tool.',
+      longDescription: 'Create and edit SVG graphics directly in your browser. Use the code editor to fine-tune your SVG, add basic shapes with one click, customize colors and stroke widths, and preview changes in real-time. Export your work as SVG or PNG.',
+      keywords: ['svg editor', 'svg code editor', 'edit svg online', 'svg viewer', 'svg to png', 'vector graphics editor'],
+      uploadLabel: 'Open SVG',
+      codeEditor: 'Code Editor',
+      preview: 'Preview',
+      formatBtn: 'Format',
+      fillColor: 'Fill',
+      strokeColor: 'Stroke',
+      strokeWidth: 'Width',
+      exportSvg: 'Export SVG',
+      exportPng: 'Export PNG',
+      width: 'Width',
+      chars: 'chars',
+      shapes: {
+        rect: 'Rectangle',
+        circle: 'Circle',
+        line: 'Line',
+        ellipse: 'Ellipse',
+        path: 'Path',
+        text: 'Text',
+        image: 'Image',
+      },
+      dragHint: 'Click & drag elements',
+      addText: 'Add Text',
+      addImage: 'Add Image',
+      imageLoaded: 'Image loaded',
+      deleteSelected: 'Delete selected',
+      updateSelected: 'Update',
+      minify: 'Minify',
     },
   },
   converter: {
@@ -252,6 +329,7 @@ const en: Translations = {
       gif: 'Graphics Interchange Format — supports animation',
       svg: 'Scalable Vector Graphics — XML-based, infinitely scalable',
       ico: 'Icon format — used for favicons, supports multiple sizes',
+      heic: 'HEIC/HEIF',
     },
   },
   faq: {
@@ -272,6 +350,179 @@ const en: Translations = {
       a: 'Some tools support batch processing. Look for the "📦 Batch Support" badge on the tool page.',
     },
   },
-};
+
+  guides: {
+    meta: {
+      title: 'Guides & Tutorials',
+      description: 'Step-by-step guides and tutorials for image editing, conversion, and optimization.',
+    },
+    'how-to-compress-images': {
+      title: 'How to Compress Images Online for Free',
+      description: 'Learn how to reduce image file size without losing quality using our free online image compressor. Step-by-step guide with tips for web optimization.',
+      keywords: ['compress images online free', 'how to compress images', 'reduce image file size', 'image compression guide', 'optimize images for web'],
+      content: `## Introduction
+
+Image compression is the process of reducing the file size of an image without significantly affecting its visual quality. Whether you're a web developer, blogger, or just someone who shares photos online, compressing your images can dramatically improve page load times and save storage space.
+
+## Why Compress Images?
+
+Large image files can slow down your website, consume bandwidth, and frustrate visitors. Studies show that a one-second delay in page load time can reduce conversions by 7%. By compressing your images, you can:
+
+- **Improve page speed** — Smaller files load faster
+- **Save bandwidth** — Reduce data transfer costs
+- **Enhance user experience** — Visitors stay engaged
+- **Boost SEO** — Google favors fast-loading pages
+
+## Step 1: Upload Your Image
+
+Go to our [Image Compressor](/en/tools/compress) tool. Click the upload area or drag and drop an image file. We support JPG, PNG, WebP, AVIF, and BMP formats — up to 50MB each.
+
+All processing happens in your browser. Your images never leave your device, ensuring complete privacy.
+
+## Step 2: Adjust Compression Settings
+
+Once uploaded, you'll see the original image alongside compression controls:
+
+- **Format** — Choose your output format (JPG, PNG, or WebP)
+- **Quality** — Slide between 0 (smallest file) and 100 (best quality). The preview updates in real-time
+- **Max Width** — Set a maximum width in pixels to resize the image during compression
+
+The tool shows a live comparison between the original and compressed file sizes, so you can see exactly how much space you'll save.
+
+## Step 3: Download Your Compressed Image
+
+When you're happy with the result, click the **Download** button. The compressed image is saved to your device instantly.
+
+For batch compression, simply upload multiple images at once. You can compress them individually or download all as a ZIP file.
+
+## Pro Tips for Best Results
+
+1. **Use WebP format** for the best compression ratio. WebP images are typically 25-35% smaller than JPEG at the same quality
+2. **Lower quality to 70-80%** for web use — the visual difference is often imperceptible, but the file size saving is significant
+3. **Set a max width** of 1920px for web images. Most displays don't need larger dimensions
+4. **Always preview** — use the live comparison to ensure quality meets your standards
+
+## Frequently Asked Questions
+
+**Does compression reduce image quality?**
+Lossy compression (JPG, WebP) reduces quality slightly, but the Image Compressor lets you control the balance between file size and quality. Lossless formats like PNG can be compressed without any quality loss.
+
+**What's the difference between lossy and lossless compression?**
+Lossy compression permanently removes some image data to reduce file size. Lossless compression reduces file size without removing any data, but typically achieves smaller savings.
+
+**Can I compress images in batch?**
+Yes! The Image Compressor supports batch processing. Upload multiple images and process them all at once.`,
+    },
+    'how-to-convert-png-to-jpg': {
+      title: 'How to Convert PNG to JPG Online',
+      description: 'Step-by-step guide to convert PNG images to JPG format online. Learn when to use JPG vs PNG, and how our free converter works in your browser.',
+      keywords: ['convert png to jpg', 'png to jpg converter', 'how to convert png to jpg', 'png to jpg online free', 'change png to jpg'],
+      content: `## Introduction
+
+Converting PNG images to JPG format is a common task for web designers, photographers, and content creators. JPG files are typically much smaller than PNGs, making them ideal for websites, email attachments, and social media.
+
+## PNG vs JPG: Which Format Should You Use?
+
+**PNG (Portable Network Graphics)** is best for:
+- Images that need transparency
+- Screenshots and screen captures
+- Graphics with text or sharp edges
+- Images requiring lossless compression
+
+**JPG (JPEG)** is best for:
+- Photographs and complex images
+- Web images where file size matters
+- Images that don't need transparency
+- Social media and sharing
+
+## Step 1: Go to the Converter
+
+Navigate to our [PNG to JPG Converter](/en/convert/png-to-jpg). The interface is clean and straightforward — no signup required.
+
+## Step 2: Upload Your PNG
+
+Click the upload area or drag and drop your PNG file. You can also upload multiple files for batch conversion. Supported input formats include PNG, JPG, WebP, AVIF, and BMP.
+
+## Step 3: Adjust Conversion Settings
+
+Advanced options let you fine-tune the output:
+
+- **Quality** — Set JPG quality from 1 to 100. Higher values mean better quality but larger file sizes
+- **Resize** — Optionally resize the image during conversion
+
+## Step 4: Download Your JPG
+
+Click **Convert to JPG** and the tool processes your image instantly in your browser. Download the result or continue editing.
+
+For batch conversion, upload multiple PNGs and convert them all at once. Each image downloads individually, or you can download all as a ZIP file.
+
+## When to Convert PNG to JPG
+
+- **Web performance** — JPG files are 5-10x smaller than PNGs for photos
+- **Email attachments** — Smaller files send faster
+- **Social media** — Most platforms compress images anyway, so starting with JPG saves size
+- **E-commerce** — Product photos in JPG load faster on store pages
+
+## Important Note: Transparency
+
+JPG does not support transparency. If your PNG has a transparent background, the converter will fill the transparent areas with white (or another background color you choose). For images requiring transparency, stick with PNG or use WebP instead.`,
+    },
+    'how-to-remove-exif': {
+      title: 'How to Remove EXIF Data from Images',
+      description: 'Protect your privacy by removing EXIF metadata from photos. Learn what EXIF data is, why it matters, and how to strip it online for free.',
+      keywords: ['remove exif data', 'remove metadata from image', 'strip exif', 'photo privacy', 'remove location from photo'],
+      content: `## Introduction
+
+Every photo you take with a digital camera or smartphone contains hidden metadata called EXIF data. This information can include your location (GPS coordinates), camera model, date and time, and even the software used to edit the photo. Before sharing images online, it's important to remove this data to protect your privacy.
+
+## What is EXIF Data?
+
+EXIF (Exchangeable Image File Format) data is metadata embedded in image files by cameras and smartphones. It typically contains:
+
+- **Camera information** — Make, model, lens, focal length
+- **Shooting settings** — Aperture, shutter speed, ISO, flash
+- **Date and time** — When the photo was taken
+- **GPS location** — Latitude and longitude coordinates
+- **Software** — Editing software used
+- **Thumbnail** — A small preview image
+
+## Why Remove EXIF Data?
+
+- **Privacy protection** — GPS coordinates reveal exactly where a photo was taken, potentially exposing your home address, workplace, or vacation spots
+- **Security** — Metadata can be used for social engineering or stalking
+- **Professional reasons** — Photographers may want to hide camera settings
+- **Legal compliance** — Some industries require metadata removal before sharing images
+
+## Step 1: Upload Your Image
+
+Go to our [Remove EXIF Data](/en/tools/remove-exif) tool. Drag and drop your image or click to browse. We support JPG, PNG, WebP, and HEIC formats.
+
+## Step 2: Remove EXIF Data
+
+Click the **Remove EXIF** button. The tool processes your image instantly in your browser. A confirmation shows how much metadata was stripped.
+
+## Step 3: Download the Clean Image
+
+Download your metadata-free image. All EXIF data has been removed — no GPS location, no camera info, no timestamps.
+
+## How It Works
+
+When you click "Remove EXIF", the image is redrawn on an HTML5 Canvas element. The browser's Canvas export automatically strips all metadata. The pixel data stays identical — only the hidden metadata is removed. All processing happens locally in your browser.
+
+## Check Your Results
+
+After processing, the tool shows:
+- **Stripped** — Confirms metadata was removed with file size comparison
+- **No EXIF Data** — If the image had no EXIF data to begin with
+
+## Best Practices for Photo Privacy
+
+1. **Always check before sharing** — Even photos from messaging apps may contain EXIF data
+2. **Use our tool for bulk cleanup** — Process multiple images at once
+3. **Disable location tagging** on your smartphone camera settings
+4. **Remove EXIF before uploading** to social media or cloud storage`,
+    },
+  },
+}
 
 export default en;

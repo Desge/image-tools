@@ -76,7 +76,7 @@ export function ScreenshotBeautifier({ t }: { t?: Translations } = {}) {
 
   return (
     <div className="space-y-6">
-      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} />}
+      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} t={t} />}
       {file && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">

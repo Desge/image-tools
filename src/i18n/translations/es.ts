@@ -11,6 +11,7 @@ const es: Translations = {
     upload: 'Subir',
     download: 'Descargar',
     processing: 'Procesando...',
+    loading: 'Cargando...',
     original: 'Original',
     result: 'Resultado',
     change: '← Cambiar',
@@ -26,8 +27,9 @@ const es: Translations = {
     clearAll: '← Limpiar',
     applyBtn: 'Aplicar',
     copyBtn: '📋 Copiar',
-    seoTitleSuffix: 'Gratuito en Línea, Sin Subir | ImageTools',
-    seoDescription: 'Herramientas de imagen online gratuitas — comprime, convierte, redimensiona, recorta. 100% en el navegador, cero subidas, sin registro.',
+    seoTitleSuffix: 'Gratis en línea, sin carga | ImageTools',
+    seoDescription: 'Herramientas de imagen gratuitas en línea — comprime, convierte, redimensiona, recorta. 100% en el navegador, sin carga, sin registro.',
+    breadcrumbTools: 'Herramientas',
   },
   nav: {
     home: 'Inicio',
@@ -41,6 +43,7 @@ const es: Translations = {
   },
   home: {
     title: 'Herramientas de Imagen Online Gratuitas',
+    tagline: '',
     subtitle: '100% en el navegador. Sin subidas. Sin registro.\nComprime, convierte, redimensiona, recorta — todo en tu navegador, al instante.',
     privacyLine1: '🔒 100% Privado — los archivos nunca salen de tu dispositivo',
     privacyLine2: '⚡ Instantáneo — sin subidas, sin esperas',
@@ -53,6 +56,9 @@ const es: Translations = {
     categoryGenerate: '✨ Herramientas de Generación',
     categoryUtility: '🔧 Herramientas de Utilidad',
   },
+  footer: {
+    alsoTry: 'También prueba:',
+  },
   toolPage: {
     relatedTools: 'Herramientas Relacionadas',
     allImageTools: 'Todas las Herramientas de Imagen',
@@ -60,8 +66,8 @@ const es: Translations = {
     dropHere: 'Arrastra imágenes aquí o haz clic para examinar',
     dropHint: 'JPG, PNG, WebP, AVIF, HEIC — hasta 50MB cada una',
     uploadDifferent: '← Subir una imagen diferente',
-    comingSoon: '🚧 Esta herramienta estará disponible próximamente',
-    comingSoonDesc: 'La estamos construyendo. ¡Vuelve pronto!',
+    comingSoon: 'Herramienta no disponible',
+    comingSoonDesc: 'Esta herramienta no está disponible en esta versión. Elige una herramienta de imagen disponible en la lista.',
     formatInput: 'Entrada',
     formatOutput: 'Salida',
     quality: 'Calidad',
@@ -87,6 +93,7 @@ const es: Translations = {
       uploadDifferent: '← Subir una imagen diferente',
       downloadBtn: 'Descargar',
       batchThumbnail: 'Miniatura por Lotes',
+      downloadAll: 'Descargar todo (ZIP)',
     },
     resize: {
       title: 'Redimensionador de Imágenes',
@@ -103,7 +110,10 @@ const es: Translations = {
       lockAspectTitle: 'Bloquear relación de aspecto',
       resizedLabel: 'Redimensionada',
       formatLabel: 'Formato',
+      qualityLabel: 'Calidad',
       changeImage: '← Cambiar',
+      compareLabel: 'Comparar con original',
+      originalLabel: 'Original',
     },
     crop: {
       title: 'Recortador de Imágenes',
@@ -127,6 +137,9 @@ const es: Translations = {
       flipV: '↕ Voltear V',
       formatLabel: 'Formato',
       changeImage: '← Cambiar',
+      reset: '↺ Restablecer',
+      originalLabel: 'Original',
+      resultLabel: 'Resultado',
     },
     watermark: {
       title: 'Añadir Marca de Agua a Imagen',
@@ -150,6 +163,20 @@ const es: Translations = {
       imagesLoaded: 'imagen(es) cargada(s)',
       clearAll: '← Limpiar',
       changeImage: '← Cambiar',
+      addLayer: 'Añadir',
+      colorLabel: 'Color',
+      rotationLabel: 'Rotación',
+      positions: {
+        topLeft: 'Superior izquierda',
+        topCenter: 'Superior centro',
+        topRight: 'Superior derecha',
+        centerLeft: 'Centro izquierda',
+        center: 'Centro',
+        centerRight: 'Centro derecha',
+        bottomLeft: 'Inferior izquierda',
+        bottomCenter: 'Inferior centro',
+        bottomRight: 'Inferior derecha',
+      },
     },
     colorPalette: {
       title: 'Extractor de Paleta de Colores',
@@ -159,6 +186,9 @@ const es: Translations = {
       downloadPalette: 'Descargar Paleta (PNG)',
       copyHex: 'Copiar HEX',
       changeImage: '← Cambiar',
+      deduplicate: 'Eliminar duplicados',
+      tolerance: 'Tolerancia',
+      colorsCount: 'colores',
     },
     faviconGenerator: {
       title: 'Generador de Favicons',
@@ -230,8 +260,55 @@ const es: Translations = {
       noExifData: 'No se detectaron datos EXIF',
       noExifLabel: 'Sin datos EXIF',
       downloadBtn: 'Descargar',
+      downloadAll: 'Descargar todo (ZIP)',
       clearAll: '← Limpiar',
       changeImage: '← Cambiar',
+      imagesCount: '{count} imagen(es)',
+    },
+    collage: {
+      title: 'Creador de Collages de Fotos',
+      description: 'Combine varias fotos en una hermosa cuadrícula de collage. Elija entre plantillas de 2, 3, 4 o 6 imágenes. Gratis online, sin subida.',
+      longDescription: 'Cree impresionantes collages de fotos directamente en su navegador. Suba múltiples imágenes, ordénelas arrastrando y soltando, y elija entre varias plantillas de cuadrícula. Ajuste el espaciado, el color de fondo y exporte como PNG, JPG o WebP. Todo el procesamiento ocurre localmente — sus imágenes nunca salen de su dispositivo.',
+      keywords: ['creador de collages de fotos', 'collage de imágenes online', 'hacer collage', 'cuadrícula de fotos', 'combinar imágenes'],
+      templateLabel: 'Plantilla',
+      spacingLabel: 'Espaciado',
+      bgColorLabel: 'Fondo',
+      noImagesLabel: 'Añada imágenes para ver la vista previa',
+      addImages: '+ Añadir imágenes',
+      exportBtn: 'Exportar',
+    },
+    svgEditor: {
+      title: 'Editor SVG',
+      description: 'Edita archivos SVG en línea con editor de código y vista previa. Añade formas, personaliza colores, exporta como SVG o PNG. Herramienta gratuita del lado del navegador.',
+      longDescription: 'Crea y edita gráficos SVG directamente en tu navegador. Usa el editor de código para ajustar tu SVG, añade formas básicas con un clic, personaliza colores y grosores de trazo, y previsualiza cambios en tiempo real. Exporta tu trabajo como SVG o PNG.',
+      keywords: ['editor svg', 'editor de código svg', 'editar svg online', 'visor svg', 'svg a png', 'editor de gráficos vectoriales'],
+      uploadLabel: 'Abrir SVG',
+      codeEditor: 'Editor de Código',
+      preview: 'Vista Previa',
+      formatBtn: 'Formatear',
+      fillColor: 'Relleno',
+      strokeColor: 'Trazo',
+      strokeWidth: 'Ancho',
+      exportSvg: 'Exportar SVG',
+      exportPng: 'Exportar PNG',
+      width: 'Ancho',
+      chars: 'caracteres',
+      shapes: {
+        rect: 'Rectángulo',
+        circle: 'Círculo',
+        line: 'Línea',
+        ellipse: 'Elipse',
+        path: 'Ruta',
+        text: 'Texto',
+        image: 'Imagen',
+      },
+      dragHint: 'Haz clic y arrastra elementos',
+      addText: 'Añadir Texto',
+      addImage: 'Añadir Imagen',
+      imageLoaded: 'Imagen cargada',
+      deleteSelected: 'Eliminar seleccionado',
+      updateSelected: 'Actualizar',
+      minify: 'Minificar',
     },
   },
   converter: {
@@ -252,6 +329,7 @@ const es: Translations = {
       gif: 'Graphics Interchange Format — soporta animación',
       svg: 'Gráficos Vectoriales Escalables — basado en XML, escalable infinitamente',
       ico: 'Formato de icono — usado para favicons, soporta múltiples tamaños',
+      heic: 'HEIC/HEIF',
     },
   },
   faq: {
@@ -272,6 +350,179 @@ const es: Translations = {
       a: 'Algunas herramientas admiten procesamiento por lotes. Busca la insignia "📦 Soporte por Lotes" en la página de la herramienta.',
     },
   },
-};
 
+  guides: {
+    meta: {
+      title: 'Guías y Tutoriales',
+      description: 'Guías paso a paso y tutoriales para edición, conversión y optimización de imágenes.',
+    },
+    'how-to-compress-images': {
+      title: 'Cómo Comprimir Imágenes en Línea Gratis',
+      description: 'Aprende a reducir el tamaño de archivos de imagen sin perder calidad usando nuestro compresor gratuito.',
+      keywords: ['comprimir imágenes gratis', 'cómo comprimir imágenes', 'reducir tamaño de imagen', 'guía de compresión', 'optimizar imágenes web'],
+      content: `## Introducción
+
+La compresión de imágenes es el proceso de reducir el tamaño de archivo de una imagen sin afectar significativamente su calidad visual. Ya sea que seas desarrollador web, blogger o alguien que comparte fotos en línea, comprimir tus imágenes puede mejorar drásticamente los tiempos de carga de tu sitio web y ahorrar espacio de almacenamiento.
+
+## ¿Por Qué Comprimir Imágenes?
+
+Los archivos de imagen grandes pueden ralentizar tu sitio web, consumir ancho de banda y frustrar a los visitantes. Los estudios demuestran que un segundo de retraso en el tiempo de carga de una página puede reducir las conversiones en un 7%. Al comprimir tus imágenes, puedes:
+
+- **Mejorar la velocidad de la página** — Los archivos más pequeños cargan más rápido
+- **Ahorrar ancho de banda** — Reducir los costos de transferencia de datos
+- **Mejorar la experiencia del usuario** — Los visitantes permanecen más tiempo
+- **Mejorar tu SEO** — Google favorece las páginas de carga rápida
+
+## Paso 1: Sube Tu Imagen
+
+Ve a nuestro [Compresor de Imágenes](/es/tools/compress). Haz clic en el área de carga o arrastra y suelta un archivo de imagen. Compatimos con formatos JPG, PNG, WebP, AVIF y BMP – hasta 50 MB cada uno.
+
+Todo el procesamiento ocurre en tu navegador. Tus imágenes nunca salen de tu dispositivo, lo que garantiza una privacidad total.
+
+## Paso 2: Ajusta la Configuración de Compresión
+
+Una vez subida, verás la imagen original junto con los controles de compresión:
+
+- **Formato** — Elige tu formato de salida (JPG, PNG o WebP)
+- **Calidad** — Desliza entre 0 (archivo más pequeño) y 100 (mejor calidad). La vista previa se actualiza en tiempo real
+- **Ancho máximo** — Establece un ancho máximo en píxeles para redimensionar la imagen durante la compresión
+
+La herramienta muestra una comparación en vivo entre los tamaños de archivo original y comprimido, para que puedas ver exactamente cuánto espacio ahorrarás.
+
+## Paso 3: Descarga Tu Imagen Comprimida
+
+Cuando estés satisfecho con el resultado, haz clic en el botón **Descargar**. La imagen comprimida se guarda en tu dispositivo al instante.
+
+Para compresión por lotes, simplemente sube varias imágenes a la vez. Puedes comprimirlas individualmente o descargarlas todas como un archivo ZIP.
+
+## Consejos Profesionales para los Mejores Resultados
+
+1. **Usa el formato WebP** para la mejor relación de compresión. Las imágenes WebP suelen ser 25-35% más pequeñas que JPEG con la misma calidad
+2. **Reduce la calidad al 70-80%** para uso web — la diferencia visual suele ser imperceptible, pero el ahorro en tamaño de archivo es significativo
+3. **Establece un ancho máximo de 1920 px** para imágenes web. La mayoría de las pantallas no necesitan dimensiones mayores
+4. **Siempre previsualiza** — utiliza la comparación en vivo para asegurarte de que la calidad cumple con tus estándares
+
+## Preguntas Frecuentes
+
+**¿La compresión reduce la calidad de la imagen?**
+La compresión con pérdida (JPG, WebP) reduce ligeramente la calidad, pero el Compresor de Imágenes te permite controlar el equilibrio entre el tamaño del archivo y la calidad. Los formatos sin pérdida como PNG se pueden comprimir sin pérdida de calidad.
+
+**¿Cuál es la diferencia entre compresión con pérdida y sin pérdida?**
+La compresión con pérdida elimina permanentemente algunos datos de la imagen para reducir el tamaño del archivo. La compresión sin pérdida reduce el tamaño del archivo sin eliminar ningún dato, pero generalmente logra ahorros menores.
+
+**¿Puedo comprimir imágenes por lote?**
+¡Sí! El Compresor de Imágenes admite el procesamiento por lotes. Sube varias imágenes y procésalas todas a la vez.`,
+    },
+    'how-to-convert-png-to-jpg': {
+      title: 'Cómo Convertir PNG a JPG en Línea',
+      description: 'Guía paso a paso para convertir imágenes PNG a formato JPG en línea.',
+      keywords: ['convertir png a jpg', 'png a jpg', 'cómo convertir png a jpg', 'png a jpg gratis', 'cambiar png a jpg'],
+      content: `## Introducción
+
+Convertir imágenes PNG a formato JPG es una tarea común para diseñadores web, fotógrafos y creadores de contenido. Los archivos JPG suelen ser mucho más pequeños que los PNG, lo que los hace ideales para sitios web, archivos adjuntos de correo electrónico y redes sociales.
+
+## PNG vs JPG: ¿Qué Formato Deberías Usar?
+
+**PNG (Portable Network Graphics)** es mejor para:
+- Imágenes que necesitan transparencia
+- Capturas de pantalla
+- Gráficos con texto o bordes nítidos
+- Imágenes que requieren compresión sin pérdida
+
+**JPG (JPEG)** es mejor para:
+- Fotografías e imágenes complejas
+- Imágenes web donde el tamaño del archivo importa
+- Imágenes que no necesitan transparencia
+- Redes sociales y uso compartido
+
+## Paso 1: Ve al Convertidor
+
+Navega a nuestro [Convertidor de PNG a JPG](/es/convert/png-to-jpg). La interfaz es limpia y sencilla – no requiere registro.
+
+## Paso 2: Sube Tu PNG
+
+Haz clic en el área de carga o arrastra y suelta tu archivo PNG. También puedes subir varios archivos para conversión por lotes. Los formatos de entrada compatibles incluyen PNG, JPG, WebP, AVIF y BMP.
+
+## Paso 3: Ajusta la Configuración de Conversión
+
+Las opciones avanzadas te permiten ajustar la salida:
+
+- **Calidad** — Establece la calidad JPG de 1 a 100. Los valores más altos significan mejor calidad pero archivos más grandes
+- **Redimensionar** — Opcionalmente redimensiona la imagen durante la conversión
+
+## Paso 4: Descarga Tu JPG
+
+Haz clic en **Convertir a JPG** y la herramienta procesa tu imagen al instante en tu navegador. Descarga el resultado o continúa editando.
+
+Para conversión por lotes, sube varios PNG y conviértelos todos a la vez. Cada imagen se descarga individualmente, o puedes descargar todo como un archivo ZIP.
+
+## Cuándo Convertir PNG a JPG
+
+- **Rendimiento web** — Los archivos JPG son de 5 a 10 veces más pequeños que los PNG para fotos
+- **Archivos adjuntos de correo** — Los archivos más pequeños se envían más rápido
+- **Redes sociales** — La mayoría de las plataformas comprimen las imágenes de todos modos, por lo que comenzar con JPG ahorra tamaño
+- **Comercio electrónico** — Las fotos de productos en JPG cargan más rápido en las páginas de la tienda
+
+## Nota Importante: Transparencia
+
+JPG no admite transparencia. Si tu PNG tiene un fondo transparente, el convertidor rellenará las áreas transparentes con blanco (u otro color de fondo que elijas). Para imágenes que requieran transparencia, quédate con PNG o usa WebP.`,
+    },
+    'how-to-remove-exif': {
+      title: 'Cómo Eliminar Datos EXIF de Imágenes',
+      description: 'Protege tu privacidad eliminando metadatos EXIF de tus fotos.',
+      keywords: ['eliminar datos exif', 'quitar metadatos', 'eliminar exif', 'privacidad fotos', 'eliminar ubicación'],
+      content: `## Introducción
+
+Cada foto que tomas con una cámara digital o un teléfono inteligente contiene metadatos ocultos llamados datos EXIF. Esta información puede incluir tu ubicación (coordenadas GPS), el modelo de la cámara, la fecha y hora, e incluso el software utilizado para editar la foto. Antes de compartir imágenes en línea, es importante eliminar estos datos para proteger tu privacidad.
+
+## ¿Qué Son los Datos EXIF?
+
+Los datos EXIF (Exchangeable Image File Format) son metadatos incrustados en los archivos de imagen por las cámaras y teléfonos inteligentes. Normalmente contienen:
+
+- **Información de la cámara** — Marca, modelo, lente, distancia focal
+- **Configuración de disparo** — Apertura, velocidad de obturación, ISO, flash
+- **Fecha y hora** — Cuándo se tomó la foto
+- **Ubicación GPS** — Coordenadas de latitud y longitud
+- **Software** — Software de edición utilizado
+- **Miniatura** — Una pequeña imagen de vista previa
+
+## ¿Por Qué Eliminar los Datos EXIF?
+
+- **Protección de la privacidad** — Las coordenadas GPS revelan exactamente dónde se tomó una foto, potencialmente exponiendo tu dirección particular, lugar de trabajo o destinos de vacaciones
+- **Seguridad** — Los metadatos pueden utilizarse para ingeniería social o acoso
+- **Razones profesionales** — Los fotógrafos pueden querer ocultar la configuración de la cámara
+- **Cumplimiento legal** — Algunas industrias requieren la eliminación de metadatos antes de compartir imágenes
+
+## Paso 1: Sube Tu Imagen
+
+Ve a nuestra herramienta [Eliminar Datos EXIF](/es/tools/remove-exif). Arrastra y suelta tu imagen o haz clic para examinar. Compatimos con formatos JPG, PNG, WebP y HEIC.
+
+## Paso 2: Elimina los Datos EXIF
+
+Haz clic en el botón **Eliminar EXIF**. La herramienta procesa tu imagen al instante en tu navegador. Una confirmación muestra cuántos metadatos se eliminaron.
+
+## Paso 3: Descarga la Imagen Limpia
+
+Descarga tu imagen libre de metadatos. Todos los datos EXIF han sido eliminados — sin ubicación GPS, sin información de cámara, sin marcas de tiempo.
+
+## Cómo Funciona
+
+Cuando haces clic en "Eliminar EXIF", la imagen se redibuja en un elemento Canvas de HTML5. La exportación del Canvas del navegador elimina automáticamente todos los metadatos. Los datos de píxeles permanecen idénticos — solo se eliminan los metadatos ocultos. Todo el procesamiento ocurre localmente en tu navegador.
+
+## Verifica Tus Resultados
+
+Después del procesamiento, la herramienta muestra:
+
+- **Eliminado** — Confirma que los metadatos fueron eliminados con una comparación de tamaño de archivo
+- **Sin datos EXIF** — Si la imagen no tenía datos EXIF desde el principio
+
+## Mejores Prácticas para la Privacidad de Fotos
+
+1. **Verifica siempre antes de compartir** — Incluso las fotos de aplicaciones de mensajería pueden contener datos EXIF
+2. **Usa nuestra herramienta para limpieza por lotes** — Procesa varias imágenes a la vez
+3. **Desactiva el etiquetado de ubicación** en la configuración de la cámara de tu teléfono inteligente
+4. **Elimina EXIF antes de subir** a redes sociales o almacenamiento en la nube`,
+    },
+  },
+};
 export default es;

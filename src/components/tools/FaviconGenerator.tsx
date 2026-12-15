@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react';
 import { FileDropzone } from '@/components/ui/FileDropzone';
 import { formatFileSize } from '@/lib/canvas-utils';
-import JSZip from 'jszip';
+import { downloadAsZip } from '@/lib/zip';
 import type { Translations } from '@/i18n';
 
 const SIZES = [16, 24, 32, 48, 64, 128, 180, 192, 256, 512];
@@ -45,16 +45,13 @@ export function FaviconGenerator({ t }: { t?: Translations } = {}) {
   }, [img]);
 
   const downloadAll = useCallback(async () => {
-    const zip = new JSZip();
-    results.forEach((r) => {
-      const name = r.size === 0 ? 'favicon.ico' : `favicon-${r.size}x${r.size}.png`;
-      zip.file(name, r.blob);
-    });
-    const z = await zip.generateAsync({ type: 'blob' });
-    const url = URL.createObjectURL(z);
-    const a = document.createElement('a'); a.href = url; a.download = 'favicon-pack.zip';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    await downloadAsZip(
+      results.map((r) => ({
+        name: r.size === 0 ? 'favicon.ico' : `favicon-${r.size}x${r.size}.png`,
+        blob: r.blob,
+      })),
+      'favicon-pack.zip'
+    );
   }, [results]);
 
   const htmlSnippet = results.length > 0
@@ -63,7 +60,7 @@ export function FaviconGenerator({ t }: { t?: Translations } = {}) {
 
   return (
     <div className="space-y-6">
-      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} hint={t?.tools.faviconGenerator.dropHint ?? 'JPG, PNG, SVG — will be resized to square icons'} />}
+      {!file && <FileDropzone onFilesSelected={handleFile} multiple={false} hint={t?.tools.faviconGenerator.dropHint ?? 'JPG, PNG, SVG — will be resized to square icons'} t={t} />}
       {file && img && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">

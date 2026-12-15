@@ -3,7 +3,9 @@
 import { useState, useCallback } from 'react';
 import { FileDropzone } from '@/components/ui/FileDropzone';
 import { DownloadButton } from '@/components/ui/DownloadButton';
+import { ProgressBar } from '@/components/ui/progress-bar';
 import { formatFileSize } from '@/lib/canvas-utils';
+import { downloadAsZip } from '@/lib/zip';
 import type { Translations } from '@/i18n';
 
 export function ExifRemover({ t }: { t?: Translations } = {}) {
@@ -11,6 +13,7 @@ export function ExifRemover({ t }: { t?: Translations } = {}) {
   const [results, setResults] = useState<{ blob: Blob; name: string; originalSize: number; newSize: number }[]>([]);
   const [exifInfo, setExifInfo] = useState<string[]>([]);
   const [processing, setProcessing] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   const handleFiles = useCallback((newFiles: File[]) => {
     setFiles(newFiles);
@@ -47,14 +50,22 @@ export function ExifRemover({ t }: { t?: Translations } = {}) {
     setProcessing(false);
   }, [files]);
 
+  const downloadAll = useCallback(async () => {
+    if (results.length === 0) return;
+    await downloadAsZip(
+      results.map((r) => ({ name: r.name, blob: r.blob })),
+      'exif-stripped-images.zip'
+    );
+  }, [results]);
+
   return (
     <div className="space-y-6">
-      {files.length === 0 && <FileDropzone onFilesSelected={handleFiles} />}
+      {files.length === 0 && <FileDropzone onFilesSelected={handleFiles} t={t} />}
       {files.length > 0 && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-600 dark:text-gray-400">{files.length} image(s)</span>
-            <button onClick={() => { setFiles([]); setResults([]); }} className="text-sm text-blue-600 hover:underline">{t?.tools.removeExif.clearAll ?? '← Clear'}</button>
+            <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{t?.tools.removeExif.imagesCount?.replace('{count}', String(files.length)) ?? `${files.length} image(s)`}</span>
+            <button onClick={() => { setFiles([]); setResults([]); }} className="text-sm hover:underline" style={{ color: 'var(--text-link)' }}>{t?.tools.removeExif.clearAll ?? '← Clear'}</button>
           </div>
           <div className="space-y-2">
             {files.map((f, i) => (
@@ -95,6 +106,11 @@ export function ExifRemover({ t }: { t?: Translations } = {}) {
                   <DownloadButton blob={r.blob} filename={r.name} />
                 </div>
               ))}
+              {results.length > 1 && (
+                <button onClick={downloadAll} className="w-full mt-2 px-4 py-2 rounded-xl bg-green-600 text-white text-sm font-medium hover:bg-green-700">
+                  {t?.tools.removeExif.downloadAll ?? 'Download All (ZIP)'}
+                </button>
+              )}
             </div>
           )}
         </div>

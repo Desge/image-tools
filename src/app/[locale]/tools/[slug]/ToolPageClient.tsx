@@ -6,9 +6,11 @@ import Link from 'next/link';
 import type { ToolMeta } from '@/lib/types';
 import type { Translations } from '@/i18n';
 import { CATEGORIES, TOOLS } from '@/lib/tools';
+import { AdBanner } from '@/components/ads/AdBanner';
+import { getToolGuideContent } from '@/lib/tool-content';
 
 // 工具组件懒加载映射
-const ToolComponents: Record<string, React.ComponentType<{ t?: Translations }>> = {
+const ToolComponents: Record<string, React.ComponentType<{ t?: Translations; locale?: string }>> = {
   compress:          dynamic(() => import('@/components/tools/ImageCompressor').then((m) => ({ default: m.ImageCompressor })), { ssr: false }),
   resize:            dynamic(() => import('@/components/tools/ImageResizer').then((m) => ({ default: m.ImageResizer })), { ssr: false }),
   crop:              dynamic(() => import('@/components/tools/ImageCropper').then((m) => ({ default: m.ImageCropper })), { ssr: false }),
@@ -20,9 +22,11 @@ const ToolComponents: Record<string, React.ComponentType<{ t?: Translations }>> 
   base64:            dynamic(() => import('@/components/tools/Base64Encoder').then((m) => ({ default: m.Base64Encoder })), { ssr: false }),
   'instagram-grid':  dynamic(() => import('@/components/tools/InstagramGridMaker').then((m) => ({ default: m.InstagramGridMaker })), { ssr: false }),
   'remove-exif':     dynamic(() => import('@/components/tools/ExifRemover').then((m) => ({ default: m.ExifRemover })), { ssr: false }),
+  'collage':         dynamic(() => import('@/components/tools/ImageCollage').then((m) => ({ default: m.ImageCollage })), { ssr: false }),
+  'svg-editor':      dynamic(() => import('@/components/tools/SvgEditor').then((m) => ({ default: m.SvgEditor })), { ssr: false }),
 };
 
-function getToolComponent(slug: string): React.ComponentType<{ t?: Translations }> | null {
+function getToolComponent(slug: string): React.ComponentType<{ t?: Translations; locale?: string }> | null {
   return ToolComponents[slug] || null;
 }
 
@@ -39,6 +43,8 @@ function getToolTranslations(t: Translations, slug: string) {
     base64: t.tools.base64,
     'instagram-grid': t.tools.instagramGrid,
     'remove-exif': t.tools.removeExif,
+    'collage': t.tools.collage,
+    'svg-editor': t.tools.svgEditor,
   };
   return map[slug] || { title: '', description: '', longDescription: '' };
 }
@@ -56,17 +62,20 @@ function getCategoryLabel(t: Translations, key: string): string {
 
 export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: string; t: Translations; tool: ToolMeta; relatedTools: ToolMeta[] }) {
   const ToolComponent = getToolComponent(tool.slug);
-  const category = CATEGORIES.find((c) => c.key === tool.category);
   const tt = useMemo(() => getToolTranslations(t, tool.slug), [t, tool.slug]);
+  const guide = useMemo(() => getToolGuideContent(tool), [tool]);
 
   return (
     <div className="min-h-screen">
+      {/* 广告位 - 页面顶部横幅 */}
+      <AdBanner slot="1111111111" format="horizontal" className="mb-6" />
+
       {/* 面包屑 */}
       <nav className="mb-6 text-sm" style={{ color: 'var(--text-tertiary)' }}>
         <Link href={`/${locale}`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.home}</Link>
         <span className="mx-2">/</span>
-        <Link href={`/${locale}`} className="hover:underline" style={{ color: 'var(--text-link)' }}>
-          {getCategoryLabel(t, category?.key || '')}
+        <Link href={`/${locale}/tools`} className="hover:underline" style={{ color: 'var(--text-link)' }}>
+          {t.common.breadcrumbTools}
         </Link>
         <span className="mx-2">/</span>
         <span style={{ color: 'var(--text-primary)' }}>{tt.title || tool.title}</span>
@@ -96,17 +105,63 @@ export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: stri
 
       {/* 工具组件 */}
       <div className="mb-12">
-        {ToolComponent ? <ToolComponent t={t} /> : (
+        {ToolComponent ? <ToolComponent t={t} locale={locale} /> : (
           <div className="p-12 text-center rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-tertiary)' }}>
             <p className="text-lg font-medium">{t.toolPage.comingSoon}</p>
           </div>
         )}
       </div>
 
+      {/* 广告位 - 结果下方矩形 */}
+      <AdBanner slot="2222222222" format="rectangle" className="my-8" />
+
+      {/* Practical guide */}
+      <section className="mb-12 max-w-4xl">
+        <h2 className="text-xl font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+          How to use {tt.title || tool.title}
+        </h2>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-lg border p-5" style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
+            <h3 className="font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Steps</h3>
+            <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {guide.steps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </div>
+          <div className="rounded-lg border p-5" style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
+            <h3 className="font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Example use case</h3>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{guide.example}</p>
+          </div>
+          <div className="rounded-lg border p-5" style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
+            <h3 className="font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Settings explained</h3>
+            <ul className="space-y-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {guide.settings.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-lg border p-5" style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
+            <h3 className="font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Limitations</h3>
+            <ul className="space-y-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {guide.limitations.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-4 rounded-lg border p-5" style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
+          <h3 className="font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Troubleshooting</h3>
+          <ul className="grid gap-2 text-sm leading-relaxed sm:grid-cols-3" style={{ color: 'var(--text-secondary)' }}>
+            {guide.troubleshooting.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="mb-12 max-w-2xl">
         <h2 className="text-xl font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>{t.toolPage.faqTitle}</h2>
         <dl className="space-y-4">
+          {guide.faqs.map((faq, i) => (
+            <div key={`tool-${i}`} className="p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+              <dt className="font-medium" style={{ color: 'var(--text-primary)' }}>{faq.q}</dt>
+              <dd className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>{faq.a}</dd>
+            </div>
+          ))}
           {[t.faq.free, t.faq.upload, t.faq.formats, t.faq.batch].map((faq, i) => (
             <div key={i} className="p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <dt className="font-medium" style={{ color: 'var(--text-primary)' }}>{faq.q}</dt>
@@ -120,15 +175,55 @@ export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: stri
       {relatedTools.length > 0 && (
         <section className="mb-12">
           <h2 className="text-xl font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>{t.toolPage.relatedTools}</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {relatedTools.map((rt) => {
               const rtt = getToolTranslations(t, rt.slug);
+              const cat = CATEGORIES.find((c) => c.key === rt.category);
               return (
               <Link key={rt.slug} href={`/${locale}/tools/${rt.slug}`}
-                className="p-4 rounded-xl border transition-all hover:shadow-sm"
-                style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
-                <p className="text-sm font-medium hover:underline" style={{ color: 'var(--text-primary)' }}>{rtt.title || rt.title}</p>
-                <p className="text-xs mt-1 line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{rtt.description || rt.description}</p>
+                className="group flex flex-col p-5 rounded-xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
+                style={{
+                  borderColor: 'var(--border-primary)',
+                  backgroundColor: 'var(--bg-card)',
+                }}>
+                {/* 图标 + 分类标签 */}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-2xl" role="img" aria-label={rt.slug}>
+                    {rt.icon || cat?.emoji || '🔧'}
+                  </span>
+                  {cat && (
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full"
+                      style={{ backgroundColor: 'var(--bg-badge-blue)', color: 'var(--text-badge-blue)' }}>
+                      {cat.emoji} {getCategoryLabel(t, cat.key)}
+                    </span>
+                  )}
+                </div>
+                {/* 标题 */}
+                <p className="text-sm font-semibold group-hover:underline mb-1.5" style={{ color: 'var(--text-primary)' }}>
+                  {rtt.title || rt.title}
+                </p>
+                {/* 描述 */}
+                <p className="text-xs leading-relaxed line-clamp-2" style={{ color: 'var(--text-secondary)' }}>
+                  {rtt.description || rt.description}
+                </p>
+                {/* 格式标签 */}
+                {(rt.inputFormats?.length > 0 || rt.outputFormats?.length > 0) && (
+                  <div className="flex flex-wrap gap-1 mt-auto pt-3">
+                    {rt.inputFormats.slice(0, 3).map((fmt) => (
+                      <span key={fmt}
+                        className="text-[10px] px-1.5 py-0.5 rounded font-mono"
+                        style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-tertiary)' }}>
+                        {fmt}
+                      </span>
+                    ))}
+                    {rt.outputFormats.length > 0 && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded font-mono"
+                        style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-tertiary)' }}>
+                        →{rt.outputFormats[0]}
+                      </span>
+                    )}
+                  </div>
+                )}
               </Link>
             )})}
           </div>

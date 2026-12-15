@@ -5,6 +5,7 @@ import { FileDropzone } from '@/components/ui/FileDropzone';
 import { ImagePreview } from '@/components/ui/ImagePreview';
 import { DownloadButton } from '@/components/ui/DownloadButton';
 import { formatFileSize, type ImageFormat } from '@/lib/canvas-utils';
+import { isHeicFile, heicToPng } from '@/lib/heic';
 import type { Translations } from '@/i18n';
 
 interface ImageConverterProps {
@@ -44,11 +45,17 @@ export function ImageConverter({ fromFormat, toFormat, t }: ImageConverterProps)
     if (!file) return;
     setIsProcessing(true);
     try {
+      // HEIC 文件需要先转换为 PNG（浏览器无法原生解码）
+      let processFile: File | Blob = file;
+      if (isHeicFile(file)) {
+        processFile = await heicToPng(file);
+      }
+
       const img = await new Promise<HTMLImageElement>((resolve, reject) => {
         const i = new Image();
         i.onload = () => resolve(i);
         i.onerror = reject;
-        i.src = URL.createObjectURL(file);
+        i.src = URL.createObjectURL(processFile);
       });
 
       const canvas = document.createElement('canvas');
@@ -89,23 +96,24 @@ export function ImageConverter({ fromFormat, toFormat, t }: ImageConverterProps)
       {file && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
               <span className="font-medium">{file.name}</span>
               <span className="mx-2">·</span>
               <span>{formatFileSize(file.size)}</span>
             </div>
             <button
               onClick={() => { setFile(null); setResultBlob(null); setResultCanvas(null); }}
-              className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+              className="text-sm hover:underline"
+              style={{ color: 'var(--text-link)' }}
             >
               {t?.toolPage?.uploadDifferent || '← Upload different image'}
             </button>
           </div>
 
-          <div className="flex flex-wrap items-end gap-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
+          <div className="flex flex-wrap items-end gap-4 p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
             {toFormat === 'jpg' || toFormat === 'webp' || toFormat === 'avif' ? (
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">{t?.toolPage?.quality || 'Quality'}</label>
+                <label className="text-xs font-medium uppercase tracking-wide" style={{ color: 'var(--text-tertiary)' }}>{t?.toolPage?.quality || 'Quality'}</label>
                 <div className="flex items-center gap-3">
                   <input
                     type="range"
@@ -131,10 +139,11 @@ export function ImageConverter({ fromFormat, toFormat, t }: ImageConverterProps)
 
           {resultBlob && (
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="px-3 py-1.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 font-medium">
+              <span className="px-3 py-1.5 rounded-full font-medium"
+                style={{ backgroundColor: 'var(--bg-badge-green)', color: 'var(--text-badge-green)' }}>
                 {toFormat.toUpperCase()}
               </span>
-              <span className="text-gray-500">
+              <span style={{ color: 'var(--text-tertiary)' }}>
                 {formatFileSize(resultBlob.size)}
               </span>
               <DownloadButton
@@ -152,6 +161,7 @@ export function ImageConverter({ fromFormat, toFormat, t }: ImageConverterProps)
         originalFile={file}
         resultCanvas={resultCanvas}
         resultBlob={resultBlob}
+        t={t}
       />
     </div>
   );

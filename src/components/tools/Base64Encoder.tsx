@@ -31,7 +31,7 @@ export function Base64Encoder({ t }: { t?: Translations } = {}) {
 
   return (
     <div className="space-y-6">
-      <FileDropzone onFilesSelected={handleFiles} />
+      <FileDropzone onFilesSelected={handleFiles} t={t} />
       {results.length > 0 && (
         <div className="space-y-4">
           {results.map((r, i) => (
