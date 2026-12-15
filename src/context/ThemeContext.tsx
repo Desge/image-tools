@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useCallback, useSyncExternalStore, type ReactNode } from 'react';
 
 type Theme = 'light' | 'dark' | 'system';
 
@@ -11,6 +11,9 @@ interface ThemeContextType {
   toggle: () => void;
 }
 
+const STORAGE_KEY = 'image-tools-theme';
+const THEME_CHANGE_EVENT = 'image-tools-theme-change';
+
 const ThemeContext = createContext<ThemeContextType>({
   theme: 'system',
   resolved: 'light',
@@ -18,55 +21,83 @@ const ThemeContext = createContext<ThemeContextType>({
   toggle: () => {},
 });
 
+function readStoredTheme(): Theme {
+  if (typeof window === 'undefined') return 'system';
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (saved === 'light' || saved === 'dark' || saved === 'system') {
+    return saved;
+  }
+  return 'system';
+}
+
+function resolveTheme(theme: Theme): 'light' | 'dark' {
+  if (theme !== 'system') return theme;
+  if (typeof window === 'undefined') return 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function subscribeThemeStore(callback: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === STORAGE_KEY) callback();
+  };
+  mq.addEventListener('change', callback);
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    mq.removeEventListener('change', callback);
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+function getServerThemeSnapshot(): Theme {
+  return 'system';
+}
+
+function getServerResolvedSnapshot(): 'light' | 'dark' {
+  return 'light';
+}
+
+function getClientResolvedSnapshot(): 'light' | 'dark' {
+  return resolveTheme(readStoredTheme());
+}
+
 export function useTheme() {
   return useContext(ThemeContext);
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('system');
-  const [resolved, setResolved] = useState<'light' | 'dark'>('light');
+  const theme = useSyncExternalStore(
+    subscribeThemeStore,
+    readStoredTheme,
+    getServerThemeSnapshot,
+  );
+  const resolved = useSyncExternalStore(
+    subscribeThemeStore,
+    getClientResolvedSnapshot,
+    getServerResolvedSnapshot,
+  );
 
-  // 初始化：从 localStorage 读取
+  // 将当前主题同步到文档根节点属性
   useEffect(() => {
-    const saved = localStorage.getItem('image-tools-theme') as Theme | null;
-    const initial = saved || 'system';
-    setThemeState(initial);
-    applyTheme(initial, setResolved);
-  }, []);
+    document.documentElement.setAttribute('data-theme', resolved);
+  }, [resolved]);
 
   const setTheme = useCallback((t: Theme) => {
-    setThemeState(t);
-    localStorage.setItem('image-tools-theme', t);
-    applyTheme(t, setResolved);
+    window.localStorage.setItem(STORAGE_KEY, t);
+    document.documentElement.setAttribute('data-theme', resolveTheme(t));
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
   const toggle = useCallback(() => {
     setTheme(resolved === 'dark' ? 'light' : 'dark');
   }, [resolved, setTheme]);
 
-  // 监听系统主题变化
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => {
-      if (theme === 'system') {
-        applyTheme('system', setResolved);
-      }
-    };
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, [theme]);
-
   return (
     <ThemeContext.Provider value={{ theme, resolved, setTheme, toggle }}>
       {children}
     </ThemeContext.Provider>
   );
-}
-
-function applyTheme(t: Theme, setResolved: (v: 'light' | 'dark') => void) {
-  const resolved = t === 'system'
-    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    : t;
-  document.documentElement.setAttribute('data-theme', resolved);
-  setResolved(resolved);
 }

@@ -11,6 +11,7 @@
     "reload": "npm run clean && npm run build",
     "serve": "npx serve@latest out -p 8080",
     "lint": "eslint",
+    "test": "node --test tests/*.test.mjs",
     "deploy": "bash scripts/deploy.sh",
     "deploy:force": "bash scripts/deploy.sh --force",
     "deploy:dry": "bash scripts/deploy.sh --dry-run"

@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { AppLink } from '@/components/AppLink';
 import { TOOLS } from '@/lib/tools';
 
 // ─────────────────────────────────────────────────────
@@ -123,15 +123,10 @@ const RECOMMENDED_SLUGS = [
 ];
 
 export default function LocaleNotFound() {
-  // ----- 在客户端确定当前 locale -----
-  const [locale, setLocale] = useState('en');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const pathLocale = window.location.pathname.split('/')[1];
-    setLocale(SUPPORTED_LOCALES.includes(pathLocale) ? pathLocale : 'en');
-    setMounted(true);
-  }, []);
+  // 直接从路径派生当前 locale，避免 effect 内同步 setState 触发级联渲染
+  const pathname = usePathname();
+  const pathLocale = pathname?.split('/')[1] ?? '';
+  const locale = SUPPORTED_LOCALES.includes(pathLocale) ? pathLocale : 'en';
 
   const t = T[locale] ?? T.en;
 
@@ -168,7 +163,7 @@ export default function LocaleNotFound() {
       </p>
 
       {/* ---------- 返回首页按钮 ---------- */}
-      <Link
+      <AppLink
         href={`/${locale}`}
         className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-base transition-all duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         style={{
@@ -177,10 +172,10 @@ export default function LocaleNotFound() {
         }}
       >
         {t.goHome}
-      </Link>
+      </AppLink>
 
       {/* ---------- 推荐工具 ---------- */}
-      {mounted && recommended.length > 0 && (
+      {recommended.length > 0 && (
         <div className="mt-16 w-full max-w-2xl">
           <h3
             className="text-sm font-semibold uppercase tracking-wider mb-5"
@@ -192,7 +187,7 @@ export default function LocaleNotFound() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {recommended.map((tool) =>
               tool ? (
-                <Link
+                <AppLink
                   key={tool.slug}
                   href={`/${locale}/tools/${tool.slug}`}
                   className="flex items-center justify-center p-3.5 rounded-xl border text-sm font-medium transition-all duration-150 hover:scale-[1.03]"
@@ -203,15 +198,12 @@ export default function LocaleNotFound() {
                   }}
                 >
                   {tool.title}
-                </Link>
+                </AppLink>
               ) : null,
             )}
           </div>
         </div>
       )}
-
-      {/* ---------- 未挂载前占位，避免布局偏移 ---------- */}
-      {!mounted && <div className="mt-16 h-32" />}
     </div>
   );
 }

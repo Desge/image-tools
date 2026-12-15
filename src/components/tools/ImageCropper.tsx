@@ -145,7 +145,7 @@ export function ImageCropper({ t }: { t?: Translations } = {}) {
     const my = e.clientY - rect.top;
     const dx = mx - dragStart.x;
     const dy = my - dragStart.y;
-    let newCrop = { ...crop };
+    const newCrop = { ...crop };
 
     const lock = aspectLock;
     switch (dragging) {

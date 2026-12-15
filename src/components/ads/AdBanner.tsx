@@ -29,8 +29,8 @@ export function AdBanner({ slot, format = 'auto', className = '' }: AdBannerProp
 
     if (pushed.current) return;
     try {
-      // @ts-ignore
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      const win = window as Window & { adsbygoogle?: unknown[] };
+      (win.adsbygoogle = win.adsbygoogle || []).push({});
       pushed.current = true;
     } catch {
       // Silently ignore AdSense errors

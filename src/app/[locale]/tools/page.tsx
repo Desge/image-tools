@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import { localeCodes, loadTranslations } from '@/i18n';
 import { TOOLS } from '@/lib/tools';
 import type { Translations } from '@/i18n';
@@ -96,7 +96,7 @@ export default async function ToolsListPage({
           {TOOLS.map((tool) => {
             const tt = getToolTranslations(t, tool.slug);
             return (
-              <Link
+              <AppLink
                 key={tool.slug}
                 href={`/${locale}/tools/${tool.slug}`}
                 className="group p-5 rounded-xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
@@ -130,7 +130,7 @@ export default async function ToolsListPage({
                     </span>
                   )}
                 </div>
-              </Link>
+              </AppLink>
             );
           })}
         </div>

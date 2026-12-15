@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import { localeCodes } from '@/i18n';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://image.toolconv.com';
@@ -152,9 +152,9 @@ export function LegalPage({ kind, locale }: { kind: LegalPageKind; locale: strin
   return (
     <article className="mx-auto max-w-3xl py-10">
       <div className="mb-8">
-        <Link href={`/${locale}/`} className="text-sm font-medium hover:underline" style={{ color: 'var(--text-link)' }}>
+        <AppLink href={`/${locale}/`} className="text-sm font-medium hover:underline" style={{ color: 'var(--text-link)' }}>
           Back to ImageTools
-        </Link>
+        </AppLink>
       </div>
       <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4" style={{ color: 'var(--text-primary)' }}>
         {content.title}

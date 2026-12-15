@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { localeCodes, loadTranslations } from '@/i18n';
 import { TOOLS, CATEGORIES } from '@/lib/tools';
 import { generateOrganizationSchema, generateWebSiteSchema, generateBreadcrumbSchema } from '@/lib/jsonld';

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import { GUIDES, getGuideBySlug } from '@/lib/guides';
 import { localeCodes, loadTranslations } from '@/i18n';
 import type { Translations, GuideContent } from '@/i18n/types';
@@ -153,13 +153,13 @@ export default async function GuideDetailPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <article className="max-w-3xl mx-auto py-12 px-4">
         <div className="mb-6">
-          <Link
+          <AppLink
             href={`/${locale}/guides`}
             className="text-sm hover:underline inline-flex items-center gap-1"
             style={{ color: 'var(--accent-blue)' }}
           >
             ← {t.guides.meta.title}
-          </Link>
+          </AppLink>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>

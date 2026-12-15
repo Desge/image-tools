@@ -4,6 +4,13 @@ import { useState, useRef, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { LOCALES, DEFAULT_LOCALE } from '@/i18n';
 
+function persistLocalePreference(code: string) {
+  try {
+    window.localStorage.setItem('toolconv_lang', code);
+    document.cookie = `toolconv_lang=${code};domain=.toolconv.com;path=/;max-age=31536000;SameSite=Lax`;
+  } catch { /* ignore */ }
+}
+
 export function LanguageSwitcher() {
   const params = useParams<{ locale: string }>();
   const router = useRouter();
@@ -22,10 +29,7 @@ export function LanguageSwitcher() {
 
   const switchTo = (code: string) => {
     // 写入共享 cookie（所有 toolconv.com 子域可读取）
-    try {
-      localStorage.setItem('toolconv_lang', code);
-      document.cookie = `toolconv_lang=${code};domain=.toolconv.com;path=/;max-age=31536000;SameSite=Lax`;
-    } catch { /* ignore */ }
+    persistLocalePreference(code);
     const path = window.location.pathname.replace(`/${currentLocale}`, `/${code}`);
     router.push(path);
     setOpen(false);

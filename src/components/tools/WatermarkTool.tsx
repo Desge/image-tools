@@ -54,8 +54,8 @@
     const maxX = cw - halfW - pad;
     const minY = halfH + pad;
     const maxY = ch - halfH - pad;
-    let px = Math.max(minX, Math.min(maxX, layer.posX * cw));
-    let py = Math.max(minY, Math.min(maxY, layer.posY * ch));
+    const px = Math.max(minX, Math.min(maxX, layer.posX * cw));
+    const py = Math.max(minY, Math.min(maxY, layer.posY * ch));
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     if (layer.tile) {
@@ -113,12 +113,14 @@
     const selectedFile = files[selectedIdx] || null;
     const activeLayer = layers.find((l) => l.id === activeLayerId) || layers[0];
 
-    useEffect(() => {
+    const handleFilesSelected = useCallback((nextFiles: File[]) => {
       fileImagesRef.current = new Map();
+      setFiles(nextFiles);
       setSelectedIdx(0);
       setResults([]);
       setProgress(0);
-    }, [files]);
+      setPreviewUrl(null);
+    }, []);
 
     const updateLayer = useCallback((id: string, patch: Partial<WatermarkLayer>) => {
       setLayers((prev) => prev.map((l) => (l.id === id ? { ...l, ...patch } : l)));
@@ -138,7 +140,7 @@
 
     // Real-time canvas preview with debounce
     useEffect(() => {
-      if (!selectedFile) { setPreviewUrl(null); return; }
+      if (!selectedFile) return;
       if (previewTimeoutRef.current) clearTimeout(previewTimeoutRef.current);
       previewTimeoutRef.current = setTimeout(async () => {
         try {
@@ -198,20 +200,24 @@
     }, [files, layers, format]);
 
     // Drag handlers for interactive watermark positioning
-    const handlePreviewMouseDown = useCallback((e: React.MouseEvent) => {
-      setIsDragging(true);
-      handlePreviewMouseMove(e);
-    }, []);
-
-    const handlePreviewMouseMove = useCallback((e: React.MouseEvent) => {
-      if (!isDragging) return;
+    const applyPointerPosition = useCallback((e: React.MouseEvent) => {
       const container = previewContainerRef.current;
       if (!container) return;
       const rect = container.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;
       updateLayer(activeLayerId, { posX: Math.max(0, Math.min(1, x)), posY: Math.max(0, Math.min(1, y)) });
-    }, [isDragging, activeLayerId, updateLayer]);
+    }, [activeLayerId, updateLayer]);
+
+    const handlePreviewMouseDown = useCallback((e: React.MouseEvent) => {
+      setIsDragging(true);
+      applyPointerPosition(e);
+    }, [applyPointerPosition]);
+
+    const handlePreviewMouseMove = useCallback((e: React.MouseEvent) => {
+      if (!isDragging) return;
+      applyPointerPosition(e);
+    }, [isDragging, applyPointerPosition]);
 
     const handlePreviewMouseUp = useCallback(() => { setIsDragging(false); }, []);
 
@@ -224,7 +230,7 @@
     return (
       <div className="space-y-6">
         {files.length === 0 && (
-          <FileDropzone onFilesSelected={setFiles} t={t} accept="image/*" multiple />
+          <FileDropzone onFilesSelected={handleFilesSelected} t={t} accept="image/*" multiple />
         )}
         {files.length > 0 && (
           <div className="space-y-4">

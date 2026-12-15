@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import type { FormatInfo } from '@/data/formats';
 import { FORMATS } from '@/data/formats';
 import type { Translations } from '@/i18n';
@@ -22,9 +22,9 @@ export function ConverterPageClient({ t, locale, from, to, allPairs }: Props) {
   return (
     <div className="min-h-screen">
       <nav className="mb-6 text-sm" style={{ color: 'var(--text-tertiary)' }}>
-        <Link href={`/${locale}`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.home}</Link>
+        <AppLink href={`/${locale}`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.home}</AppLink>
         <span className="mx-2">/</span>
-        <Link href={`/${locale}/convert`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.convert}</Link>
+        <AppLink href={`/${locale}/convert`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.convert}</AppLink>
         <span className="mx-2">/</span>
         <span style={{ color: 'var(--text-primary)' }}>{from.name} → {to.name}</span>
       </nav>
@@ -67,11 +67,11 @@ export function ConverterPageClient({ t, locale, from, to, allPairs }: Props) {
           <h2 className="text-xl font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>{t.converter.relatedConversions}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {relatedPairs.map((p) => (
-              <Link key={p.slug} href={`/${locale}/convert/${p.slug}`}
+              <AppLink key={p.slug} href={`/${locale}/convert/${p.slug}`}
                 className="px-3 py-2 rounded-lg text-sm border transition-colors hover:underline"
                 style={{ borderColor: 'var(--border-primary)', color: 'var(--text-secondary)' }}>
                 {p.from.name} → {p.to.name}
-              </Link>
+              </AppLink>
             ))}
           </div>
         </section>
@@ -81,7 +81,7 @@ export function ConverterPageClient({ t, locale, from, to, allPairs }: Props) {
         <h2 className="text-xl font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>{t.converter.allFormats}</h2>
         <div className="flex flex-wrap gap-2">
           {FORMATS.map((f) => (
-            <Link
+            <AppLink
               key={f.id}
               href={f.id === from.id ? '#' : `/${locale}/convert/${from.id}-to-${f.id}`}
               className="px-3 py-1.5 rounded-full text-sm border transition-colors"
@@ -91,7 +91,7 @@ export function ConverterPageClient({ t, locale, from, to, allPairs }: Props) {
                 color: f.id === from.id ? 'var(--text-link)' : 'var(--text-secondary)',
               }}>
               {f.name}
-            </Link>
+            </AppLink>
           ))}
         </div>
       </section>

@@ -2,32 +2,45 @@
 
 import { useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import type { ToolMeta } from '@/lib/types';
 import type { Translations } from '@/i18n';
 import { CATEGORIES, TOOLS } from '@/lib/tools';
 import { AdBanner } from '@/components/ads/AdBanner';
 import { getToolGuideContent } from '@/lib/tool-content';
 
-// 工具组件懒加载映射
-const ToolComponents: Record<string, React.ComponentType<{ t?: Translations; locale?: string }>> = {
-  compress:          dynamic(() => import('@/components/tools/ImageCompressor').then((m) => ({ default: m.ImageCompressor })), { ssr: false }),
-  resize:            dynamic(() => import('@/components/tools/ImageResizer').then((m) => ({ default: m.ImageResizer })), { ssr: false }),
-  crop:              dynamic(() => import('@/components/tools/ImageCropper').then((m) => ({ default: m.ImageCropper })), { ssr: false }),
-  rotate:            dynamic(() => import('@/components/tools/ImageRotator').then((m) => ({ default: m.ImageRotator })), { ssr: false }),
-  watermark:         dynamic(() => import('@/components/tools/WatermarkTool').then((m) => ({ default: m.WatermarkTool })), { ssr: false }),
-  'color-palette':   dynamic(() => import('@/components/tools/ColorPaletteExtractor').then((m) => ({ default: m.ColorPaletteExtractor })), { ssr: false }),
-  'favicon-generator':dynamic(() => import('@/components/tools/FaviconGenerator').then((m) => ({ default: m.FaviconGenerator })), { ssr: false }),
-  'screenshot-beautify':dynamic(() => import('@/components/tools/ScreenshotBeautifier').then((m) => ({ default: m.ScreenshotBeautifier })), { ssr: false }),
-  base64:            dynamic(() => import('@/components/tools/Base64Encoder').then((m) => ({ default: m.Base64Encoder })), { ssr: false }),
-  'instagram-grid':  dynamic(() => import('@/components/tools/InstagramGridMaker').then((m) => ({ default: m.InstagramGridMaker })), { ssr: false }),
-  'remove-exif':     dynamic(() => import('@/components/tools/ExifRemover').then((m) => ({ default: m.ExifRemover })), { ssr: false }),
-  'collage':         dynamic(() => import('@/components/tools/ImageCollage').then((m) => ({ default: m.ImageCollage })), { ssr: false }),
-  'svg-editor':      dynamic(() => import('@/components/tools/SvgEditor').then((m) => ({ default: m.SvgEditor })), { ssr: false }),
-};
+// 模块顶层静态声明 13 个工具懒加载组件，满足 React Compiler 静态组件规则
+const ImageCompressor = dynamic(() => import('@/components/tools/ImageCompressor').then((m) => ({ default: m.ImageCompressor })), { ssr: false });
+const ImageResizer = dynamic(() => import('@/components/tools/ImageResizer').then((m) => ({ default: m.ImageResizer })), { ssr: false });
+const ImageCropper = dynamic(() => import('@/components/tools/ImageCropper').then((m) => ({ default: m.ImageCropper })), { ssr: false });
+const ImageRotator = dynamic(() => import('@/components/tools/ImageRotator').then((m) => ({ default: m.ImageRotator })), { ssr: false });
+const WatermarkTool = dynamic(() => import('@/components/tools/WatermarkTool').then((m) => ({ default: m.WatermarkTool })), { ssr: false });
+const ColorPaletteExtractor = dynamic(() => import('@/components/tools/ColorPaletteExtractor').then((m) => ({ default: m.ColorPaletteExtractor })), { ssr: false });
+const FaviconGenerator = dynamic(() => import('@/components/tools/FaviconGenerator').then((m) => ({ default: m.FaviconGenerator })), { ssr: false });
+const ScreenshotBeautifier = dynamic(() => import('@/components/tools/ScreenshotBeautifier').then((m) => ({ default: m.ScreenshotBeautifier })), { ssr: false });
+const Base64Encoder = dynamic(() => import('@/components/tools/Base64Encoder').then((m) => ({ default: m.Base64Encoder })), { ssr: false });
+const InstagramGridMaker = dynamic(() => import('@/components/tools/InstagramGridMaker').then((m) => ({ default: m.InstagramGridMaker })), { ssr: false });
+const ExifRemover = dynamic(() => import('@/components/tools/ExifRemover').then((m) => ({ default: m.ExifRemover })), { ssr: false });
+const ImageCollage = dynamic(() => import('@/components/tools/ImageCollage').then((m) => ({ default: m.ImageCollage })), { ssr: false });
+const SvgEditor = dynamic(() => import('@/components/tools/SvgEditor').then((m) => ({ default: m.SvgEditor })), { ssr: false });
 
-function getToolComponent(slug: string): React.ComponentType<{ t?: Translations; locale?: string }> | null {
-  return ToolComponents[slug] || null;
+function renderToolComponent(slug: string, t: Translations) {
+  switch (slug) {
+    case 'compress': return <ImageCompressor t={t} />;
+    case 'resize': return <ImageResizer t={t} />;
+    case 'crop': return <ImageCropper t={t} />;
+    case 'rotate': return <ImageRotator t={t} />;
+    case 'watermark': return <WatermarkTool t={t} />;
+    case 'color-palette': return <ColorPaletteExtractor t={t} />;
+    case 'favicon-generator': return <FaviconGenerator t={t} />;
+    case 'screenshot-beautify': return <ScreenshotBeautifier t={t} />;
+    case 'base64': return <Base64Encoder t={t} />;
+    case 'instagram-grid': return <InstagramGridMaker t={t} />;
+    case 'remove-exif': return <ExifRemover t={t} />;
+    case 'collage': return <ImageCollage t={t} />;
+    case 'svg-editor': return <SvgEditor t={t} />;
+    default: return null;
+  }
 }
 
 function getToolTranslations(t: Translations, slug: string) {
@@ -61,9 +74,9 @@ function getCategoryLabel(t: Translations, key: string): string {
 }
 
 export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: string; t: Translations; tool: ToolMeta; relatedTools: ToolMeta[] }) {
-  const ToolComponent = getToolComponent(tool.slug);
   const tt = useMemo(() => getToolTranslations(t, tool.slug), [t, tool.slug]);
   const guide = useMemo(() => getToolGuideContent(tool), [tool]);
+  const toolContent = renderToolComponent(tool.slug, t);
 
   return (
     <div className="min-h-screen">
@@ -72,11 +85,11 @@ export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: stri
 
       {/* 面包屑 */}
       <nav className="mb-6 text-sm" style={{ color: 'var(--text-tertiary)' }}>
-        <Link href={`/${locale}`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.home}</Link>
+        <AppLink href={`/${locale}`} className="hover:underline" style={{ color: 'var(--text-link)' }}>{t.nav.home}</AppLink>
         <span className="mx-2">/</span>
-        <Link href={`/${locale}/tools`} className="hover:underline" style={{ color: 'var(--text-link)' }}>
+        <AppLink href={`/${locale}/tools`} className="hover:underline" style={{ color: 'var(--text-link)' }}>
           {t.common.breadcrumbTools}
-        </Link>
+        </AppLink>
         <span className="mx-2">/</span>
         <span style={{ color: 'var(--text-primary)' }}>{tt.title || tool.title}</span>
       </nav>
@@ -105,7 +118,7 @@ export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: stri
 
       {/* 工具组件 */}
       <div className="mb-12">
-        {ToolComponent ? <ToolComponent t={t} locale={locale} /> : (
+        {toolContent ?? (
           <div className="p-12 text-center rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-tertiary)' }}>
             <p className="text-lg font-medium">{t.toolPage.comingSoon}</p>
           </div>
@@ -180,7 +193,7 @@ export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: stri
               const rtt = getToolTranslations(t, rt.slug);
               const cat = CATEGORIES.find((c) => c.key === rt.category);
               return (
-              <Link key={rt.slug} href={`/${locale}/tools/${rt.slug}`}
+              <AppLink key={rt.slug} href={`/${locale}/tools/${rt.slug}`}
                 className="group flex flex-col p-5 rounded-xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
                 style={{
                   borderColor: 'var(--border-primary)',
@@ -224,7 +237,7 @@ export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: stri
                     )}
                   </div>
                 )}
-              </Link>
+              </AppLink>
             )})}
           </div>
         </section>
@@ -237,14 +250,14 @@ export function ToolPageClient({ locale, t, tool, relatedTools }: { locale: stri
           {TOOLS.map((t2) => {
             const t2t = getToolTranslations(t, t2.slug);
             return (
-            <Link key={t2.slug} href={`/${locale}/tools/${t2.slug}`}
+            <AppLink key={t2.slug} href={`/${locale}/tools/${t2.slug}`}
               className="px-3 py-2 rounded-lg text-sm transition-colors"
               style={{
                 backgroundColor: t2.slug === tool.slug ? 'var(--accent-light)' : 'transparent',
                 color: t2.slug === tool.slug ? 'var(--text-link)' : 'var(--text-secondary)',
               }}>
               {t2t.title || t2.title}
-            </Link>
+            </AppLink>
           )})}
         </div>
       </section>

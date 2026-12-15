@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import type { ToolMeta } from '@/lib/types';
 import type { Translations } from '@/i18n';
 import { AdBanner } from '@/components/ads/AdBanner';
@@ -75,7 +75,7 @@ export function HomePageClient({ t, locale, grouped, popularConversions }: HomeP
       {/* Guides 快捷入口 */}
       <section className="mb-12">
         <div className="p-6 rounded-xl border text-center" style={{ borderColor: 'var(--border-primary)', backgroundColor: 'var(--bg-card)' }}>
-          <Link
+          <AppLink
             href={`/${locale}/guides`}
             className="inline-flex items-center gap-3 text-lg font-semibold hover:underline"
             style={{ color: 'var(--text-primary)' }}
@@ -83,7 +83,7 @@ export function HomePageClient({ t, locale, grouped, popularConversions }: HomeP
             <span>📖</span>
             <span>{t.guides.meta.title}</span>
             <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>→</span>
-          </Link>
+          </AppLink>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             {t.guides.meta.description}
           </p>
@@ -101,7 +101,7 @@ export function HomePageClient({ t, locale, grouped, popularConversions }: HomeP
               {group.tools.map((tool) => {
                 const tt = getToolTranslations(t, tool.slug);
                 return (
-                  <Link
+                  <AppLink
                     key={tool.slug}
                     href={`/${locale}/tools/${tool.slug}`}
                     className="group p-5 rounded-xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
@@ -123,7 +123,7 @@ export function HomePageClient({ t, locale, grouped, popularConversions }: HomeP
                           style={{ backgroundColor: 'var(--bg-badge-orange)', color: 'var(--text-badge-orange)' }}>{t.common.batchBadge}</span>
                       )}
                     </div>
-                  </Link>
+                  </AppLink>
                 );
               })}
             </div>
@@ -136,11 +136,11 @@ export function HomePageClient({ t, locale, grouped, popularConversions }: HomeP
         <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>{t.home.popularConversions}</h2>
         <div className="flex flex-wrap gap-2">
           {popularConversions.map((item) => (
-            <Link key={item.slug} href={`/${locale}/convert/${item.slug}`}
+            <AppLink key={item.slug} href={`/${locale}/convert/${item.slug}`}
               className="px-4 py-2 rounded-full text-sm border transition-all hover:underline"
               style={{ borderColor: 'var(--border-primary)', color: 'var(--text-secondary)' }}>
               {item.label}
-            </Link>
+            </AppLink>
           ))}
         </div>
       </section>

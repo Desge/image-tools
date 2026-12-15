@@ -13,23 +13,15 @@ export function ImageRotator({ t }: { t?: Translations } = {}) {
   const [resultCanvas, setResultCanvas] = useState<HTMLCanvasElement | null>(null);
   const [format, setFormat] = useState<ImageFormat>('image/png');
   const [lastAction, setLastAction] = useState<string | null>(null);
-  const [originalUrl, setOriginalUrl] = useState<string | null>(null);
 
-  // Create and manage the original image object URL with proper cleanup
+  // 通过 useMemo 派生原始预览 URL，并在卸载或切换文件时释放
+  const originalUrl = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
   useEffect(() => {
-    if (!file) {
-      setOriginalUrl((prev) => {
-        if (prev) URL.revokeObjectURL(prev);
-        return null;
-      });
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    setOriginalUrl(url);
+    if (!originalUrl) return;
     return () => {
-      URL.revokeObjectURL(url);
+      URL.revokeObjectURL(originalUrl);
     };
-  }, [file]);
+  }, [originalUrl]);
 
   const formatOptions = useMemo<{ value: ImageFormat; label: string }[]>(() => [
     { value: 'image/png', label: 'PNG' },

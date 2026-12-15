@@ -1,5 +1,9 @@
 // 根路径 → 重定向到默认语言
-// static export 不支持 next/navigation redirect()，使用多层降级策略
+// 生产环境由 Cloudflare Pages _worker.js 直接在边缘返回 302；
+// 此静态页保留作为本地预览与无边缘层环境的多层降级入口。
+
+import { AppLink } from '@/components/AppLink';
+import { LOCALES } from '@/i18n';
 
 export const metadata = {
   robots: {
@@ -53,18 +57,11 @@ export default function RootPage() {
           <h1>ImageTools — Free Online Image Tools</h1>
           <p>Please visit our site in your preferred language:</p>
           <ul style={{ listStyle: 'none', padding: 0 }}>
-            <li><a href="/en/">English</a></li>
-            <li><a href="/zh/">中文</a></li>
-            <li><a href="/es/">Español</a></li>
-            <li><a href="/ja/">日本語</a></li>
-            <li><a href="/fr/">Français</a></li>
-            <li><a href="/de/">Deutsch</a></li>
-            <li><a href="/pt/">Português</a></li>
-            <li><a href="/ko/">한국어</a></li>
-            <li><a href="/ru/">Русский</a></li>
-            <li><a href="/ar/">العربية</a></li>
-            <li><a href="/hi/">हिन्दी</a></li>
-            <li><a href="/it/">Italiano</a></li>
+            {LOCALES.map((locale) => (
+              <li key={locale.code}>
+                <AppLink href={`/${locale.code}/`}>{locale.name}</AppLink>
+              </li>
+            ))}
           </ul>
         </div>
       </noscript>

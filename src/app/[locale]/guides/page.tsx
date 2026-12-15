@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import { localeCodes, loadTranslations } from '@/i18n';
 import { GUIDES } from '@/lib/guides';
 import type { Translations, GuideContent } from '@/i18n/types';
@@ -78,7 +78,7 @@ export default async function GuidesListPage({
             const gt = getGuideTranslation(t, guide.slug);
             const content = gt || guide;
             return (
-              <Link
+              <AppLink
                 key={guide.slug}
                 href={`/${locale}/guides/${guide.slug}`}
                 className="group p-6 rounded-lg border transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -93,7 +93,7 @@ export default async function GuidesListPage({
                 <p className="mt-2 text-sm line-clamp-3" style={{ color: 'var(--text-secondary)' }}>
                   {content.description}
                 </p>
-              </Link>
+              </AppLink>
             );
           })}
         </div>

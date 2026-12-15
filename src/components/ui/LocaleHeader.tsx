@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import { AppLink } from '@/components/AppLink';
 import type { Translations } from '@/i18n';
 
 const LanguageSwitcher = dynamic(() => import('@/components/ui/LanguageSwitcher').then((m) => ({ default: m.LanguageSwitcher })), { ssr: false });
@@ -19,7 +19,7 @@ export function LocaleHeader({ locale, t }: LocaleHeaderProps) {
       style={{ borderColor: 'var(--border-primary)', backgroundColor: 'color-mix(in srgb, var(--bg-primary) 80%, transparent)' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-        <Link
+        <AppLink
           href={`/${locale}`}
           className="flex items-center gap-2 font-bold text-lg no-underline"
           style={{ color: 'var(--text-primary)' }}
@@ -30,14 +30,14 @@ export function LocaleHeader({ locale, t }: LocaleHeaderProps) {
             <path d="M21 15l-5-5L5 21" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           {t.common.siteName}
-        </Link>
+        </AppLink>
         <nav className="flex items-center gap-3">
-          <Link href={`/${locale}/tools/compress`} className="text-sm hidden sm:inline hover:underline"
-            style={{ color: 'var(--text-secondary)' }}>{t.nav.compress}</Link>
-          <Link href={`/${locale}/tools/resize`} className="text-sm hidden sm:inline hover:underline"
-            style={{ color: 'var(--text-secondary)' }}>{t.nav.resize}</Link>
-          <Link href={`/${locale}/convert/png-to-jpg`} className="text-sm hidden sm:inline hover:underline"
-            style={{ color: 'var(--text-secondary)' }}>{t.nav.convert}</Link>
+          <AppLink href={`/${locale}/tools/compress`} className="text-sm hidden sm:inline hover:underline"
+            style={{ color: 'var(--text-secondary)' }}>{t.nav.compress}</AppLink>
+          <AppLink href={`/${locale}/tools/resize`} className="text-sm hidden sm:inline hover:underline"
+            style={{ color: 'var(--text-secondary)' }}>{t.nav.resize}</AppLink>
+          <AppLink href={`/${locale}/convert/png-to-jpg`} className="text-sm hidden sm:inline hover:underline"
+            style={{ color: 'var(--text-secondary)' }}>{t.nav.convert}</AppLink>
           <div className="flex items-center gap-1.5">
             <LanguageSwitcher />
             <ThemeToggle />
