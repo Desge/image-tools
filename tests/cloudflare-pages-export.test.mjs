@@ -320,6 +320,8 @@ test('out/_worker.js、out/_routes.json、out/_headers 均已正确导出并符�
     '/robots.txt',
     '/sitemap.xml',
     '/ads.txt',
+    '/llms.txt',
+    '/llms-full.txt',
     '/manifest.json',
     '/favicon.ico',
     '/og-image.png',
@@ -417,4 +419,101 @@ test('所有页面最多仅包含一个 og:image，且首页与指南页 title �
       assert.equal(ogImages.length, 1, `${rel} 应恰好包含 1 个 og:image`);
     }
   }
+});
+
+test('out/llms.txt 与 out/llms-full.txt 均已正确导出且包含完整真实目录', () => {
+  const llms = readFileSync(path.join(OUT_DIR, 'llms.txt'), 'utf8');
+  const llmsFull = readFileSync(path.join(OUT_DIR, 'llms-full.txt'), 'utf8');
+
+  assert.equal(llms, readFileSync(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8'));
+  assert.equal(llmsFull, readFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), 'utf8'));
+
+  assert.match(llms, /https:\/\/image\.toolconv\.com\/llms-full\.txt/);
+  assert.match(llms, /https:\/\/image\.toolconv\.com\/sitemap\.xml/);
+  assert.match(llms, /support@toolconv\.com/);
+
+  const convertLinks = [...llmsFull.matchAll(/https:\/\/image\.toolconv\.com\/en\/convert\/([a-z]+-to-[a-z]+)\//g)];
+  assert.equal(convertLinks.length, 64, 'llms-full.txt 应包含全部 64 个格式转换对链接');
+
+  for (const rootSlug of Object.values(ROOT_TOOL_SLUG_MAP)) {
+    assert.ok(
+      llmsFull.includes(`https://toolconv.com/tools/${rootSlug}/`),
+      `llms-full.txt 缺少工具归并链接: ${rootSlug}`,
+    );
+  }
+  assert.match(llmsFull, /falls back to `image\/png` bytes/i);
+});
+
+test('全部 64 个英文转换页正文充实（≥200 词），中英文与回退语种保留 canonical/hreflang/lang 与差异化内容', () => {
+  const stripHtmlToText = (html) => {
+    const bodyMatch = html.match(/<body[\s\S]*?<\/body>/i);
+    const body = (bodyMatch ? bodyMatch[0] : html)
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#x27;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+    return body;
+  };
+
+  const enConvertDir = path.join(OUT_DIR, 'en', 'convert');
+  const slugs = readdirSync(enConvertDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  assert.equal(slugs.length, 64, '应存在 64 个英文转换页');
+
+  for (const slug of slugs) {
+    const html = readFileSync(path.join(enConvertDir, slug, 'index.html'), 'utf8');
+    const text = stripHtmlToText(html);
+    const words = text.split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 250, `en/convert/${slug}/ 可见词数偏低: ${words}`);
+
+    const expectedUrl = `https://image.toolconv.com/en/convert/${slug}/`;
+    assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], expectedUrl);
+    const hreflangs = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)];
+    assert.equal(hreflangs.length, 13, `en/convert/${slug}/ hreflang 数量不为 13`);
+  }
+
+  // 针对性差异校验
+  const pngToJpgEn = readFileSync(path.join(enConvertDir, 'png-to-jpg', 'index.html'), 'utf8');
+  const heicToWebpEn = readFileSync(path.join(enConvertDir, 'heic-to-webp', 'index.html'), 'utf8');
+  const svgToIcoEn = readFileSync(path.join(enConvertDir, 'svg-to-ico', 'index.html'), 'utf8');
+  assert.match(pngToJpgEn, /transparency is not preserved/i);
+  assert.match(heicToWebpEn, /heic2any/);
+  assert.match(svgToIcoEn, /falls back to image\/png/i);
+  assert.match(svgToIcoEn, /Favicon Generator/);
+
+  // 中文转换页完整内容校验
+  const pngToJpgZh = readFileSync(path.join(OUT_DIR, 'zh', 'convert', 'png-to-jpg', 'index.html'), 'utf8');
+  assert.match(pngToJpgZh, /<html[^>]*\blang="zh"/);
+  assert.match(pngToJpgZh, /何时将 PNG 转换为 JPG/);
+  assert.match(pngToJpgZh, /浏览器本地处理与隐私说明/);
+  assert.match(pngToJpgZh, /限制与注意事项/);
+  assert.match(pngToJpgZh, /透明背景丢失/);
+  assert.equal(
+    pngToJpgZh.match(/<link rel="canonical" href="([^"]+)"/)?.[1],
+    'https://image.toolconv.com/zh/convert/png-to-jpg/',
+  );
+
+  // 回退语种（fr）保持 lang/canonical/hreflang 正确且具备完整说明
+  const pngToJpgFr = readFileSync(path.join(OUT_DIR, 'fr', 'convert', 'png-to-jpg', 'index.html'), 'utf8');
+  assert.match(pngToJpgFr, /<html[^>]*\blang="fr"/);
+  assert.equal(
+    pngToJpgFr.match(/<link rel="canonical" href="([^"]+)"/)?.[1],
+    'https://image.toolconv.com/fr/convert/png-to-jpg/',
+  );
+  assert.ok(stripHtmlToText(pngToJpgFr).split(/\s+/).filter(Boolean).length >= 250);
+
+  // 验证 5 个相关转换链接
+  const relatedBlock = pngToJpgEn.match(/Related Conversions[\s\S]*?<\/section>/);
+  assert.ok(relatedBlock, '缺少 Related Conversions 区块');
+  const relatedLinks = [...relatedBlock[0].matchAll(/href="\/en\/convert\/[^"]+\/"/g)];
+  assert.equal(relatedLinks.length, 5, `相关转换互链应为 5 个，实际 ${relatedLinks.length}`);
 });

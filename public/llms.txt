@@ -1,0 +1,86 @@
+# ImageTools (image.toolconv.com)
+
+> Free, browser-side online image converter and utility suite. All processing runs locally in the user's browser using the HTML5 Canvas API, `heic2any`, and `jszip` — no signup and no image uploads to conversion servers.
+
+ImageTools is the image subdomain of the ToolConv family (`https://toolconv.com`). It provides 64 format conversion pages across 12 languages (768 localized converter URLs), 8 practical guides across 12 languages, and 13 interactive browser-based image utilities (whose canonical SEO URLs consolidate to `https://toolconv.com/tools/<slug>/`).
+
+## Supported Locales (12)
+
+- English (default): https://image.toolconv.com/en/
+- Chinese: https://image.toolconv.com/zh/
+- Spanish: https://image.toolconv.com/es/
+- Japanese: https://image.toolconv.com/ja/
+- French: https://image.toolconv.com/fr/
+- German: https://image.toolconv.com/de/
+- Portuguese: https://image.toolconv.com/pt/
+- Korean: https://image.toolconv.com/ko/
+- Russian: https://image.toolconv.com/ru/
+- Arabic: https://image.toolconv.com/ar/
+- Hindi: https://image.toolconv.com/hi/
+- Italian: https://image.toolconv.com/it/
+
+## Key Entry Points
+
+- [Home (EN)](https://image.toolconv.com/en/): Main landing page with tool categories and popular conversions.
+- [All Tools Directory (EN)](https://image.toolconv.com/en/tools/): Overview of all 13 browser-side image utilities.
+- [Guides Index (EN)](https://image.toolconv.com/en/guides/): Practical tutorials on compression, format selection, EXIF privacy, favicons, and screenshots.
+- [Sitemap](https://image.toolconv.com/sitemap.xml): 948 canonical localized URLs (excludes the 13 tool detail pages consolidated to toolconv.com).
+- [Robots Policy](https://image.toolconv.com/robots.txt): Crawler directives.
+- [Full Catalog for LLMs](https://image.toolconv.com/llms-full.txt): Complete list of formats, 64 conversion pairs, 13 tools, 8 guides, and technical limitations.
+
+## Popular Image Converters
+
+- [PNG to JPG](https://image.toolconv.com/en/convert/png-to-jpg/): Convert lossless PNG images to lossy JPG with 10%–100% quality control (transparency is not preserved).
+- [JPG to PNG](https://image.toolconv.com/en/convert/jpg-to-png/): Re-export JPG photos as lossless PNG bitmaps locally.
+- [PNG to WebP](https://image.toolconv.com/en/convert/png-to-webp/): Convert PNG graphics to WebP with adjustable quality in modern browsers.
+- [JPG to WebP](https://image.toolconv.com/en/convert/jpg-to-webp/): Convert JPEG photographs to WebP for web delivery.
+- [WebP to JPG](https://image.toolconv.com/en/convert/webp-to-jpg/): Convert WebP images to broadly compatible JPG files.
+- [WebP to PNG](https://image.toolconv.com/en/convert/webp-to-png/): Convert WebP files to lossless PNG bitmaps.
+- [HEIC to JPG](https://image.toolconv.com/en/convert/heic-to-jpg/): Decode Apple HEIC/HEIF photos locally via `heic2any` and export as JPG.
+- [HEIC to PNG](https://image.toolconv.com/en/convert/heic-to-png/): Decode Apple HEIC/HEIF photos locally via `heic2any` and export as PNG.
+- [HEIC to WebP](https://image.toolconv.com/en/convert/heic-to-webp/): Decode Apple HEIC/HEIF photos locally via `heic2any` and export as WebP.
+- [PNG to AVIF](https://image.toolconv.com/en/convert/png-to-avif/): Export PNG images to AVIF where supported by the browser Canvas encoder.
+- [SVG to PNG](https://image.toolconv.com/en/convert/svg-to-png/): Rasterize XML SVG graphics to fixed-size PNG bitmaps.
+
+## Image Tools (Interactive Here, Canonical on toolconv.com)
+
+- [Image Compressor](https://toolconv.com/tools/image-compress/): Compress JPG, PNG, WebP, AVIF, and BMP images with batch ZIP support.
+- [Image Resizer](https://toolconv.com/tools/image-resize/): Resize images to exact pixel dimensions with aspect ratio lock.
+- [Image Cropper](https://toolconv.com/tools/image-crop/): Crop images with preset aspect ratios or free selection.
+- [Rotate & Flip Image](https://toolconv.com/tools/image-rotate/): Rotate 90°/180°/270° or flip horizontally/vertically.
+- [Add Watermark to Image](https://toolconv.com/tools/image-watermark/): Add text or logo watermarks with batch support.
+- [Color Palette Extractor](https://toolconv.com/tools/image-color-palette/): Extract dominant HEX/RGB colors and export PNG or JSON.
+- [Favicon Generator](https://toolconv.com/tools/favicon-generator/): Build multi-resolution ICO, PNG sizes (16×16 to 512×512), ZIP, and HTML tags.
+- [Screenshot Beautifier](https://toolconv.com/tools/screenshot-beautify/): Add padding, shadows, rounded corners, and gradient backgrounds to screenshots.
+- [Image to Base64](https://toolconv.com/tools/image-base64/): Encode images to Base64 data URIs with HTML/CSS snippets (batch support).
+- [Instagram Grid Maker](https://toolconv.com/tools/instagram-grid/): Split a single photo into 3×3, 3×2, 3×1, 2×2, or 2×1 tiles.
+- [Image Collage Maker](https://toolconv.com/tools/image-collage/): Combine multiple photos into grid templates with custom spacing and background color.
+- [Remove EXIF Data](https://toolconv.com/tools/remove-exif/): Strip GPS, camera, and timestamp metadata locally (batch support).
+- [SVG Editor](https://toolconv.com/tools/svg-editor/): Edit SVG markup with live preview and export as SVG or PNG.
+
+## Guides
+
+- [How to Compress Images](https://image.toolconv.com/en/guides/how-to-compress-images/)
+- [How to Convert PNG to JPG](https://image.toolconv.com/en/guides/how-to-convert-png-to-jpg/)
+- [How to Remove EXIF Data from Images](https://image.toolconv.com/en/guides/how-to-remove-exif/)
+- [JPG vs PNG vs WebP vs AVIF Guide](https://image.toolconv.com/en/guides/jpg-png-webp-avif-guide/)
+- [Best Image Sizes for Websites and Social Media](https://image.toolconv.com/en/guides/best-image-sizes-for-social-and-web/)
+- [How Image Compression Affects Quality and File Size](https://image.toolconv.com/en/guides/how-image-compression-affects-quality/)
+- [How to Create a Favicon Package from One Image](https://image.toolconv.com/en/guides/how-to-create-a-favicon-package/)
+- [How to Beautify Screenshots for Guides and Product Pages](https://image.toolconv.com/en/guides/how-to-beautify-screenshots-for-guides/)
+
+## Important Technical Limitations
+
+- Format converter pages process one file at a time (no batch queue on `/convert/` pages).
+- Native browser Canvas encoding applies to PNG, JPG, and WebP. AVIF and BMP export depend on browser support and may fall back to PNG if unsupported.
+- Selecting GIF, SVG, or ICO as the output format in the generic converter falls back to PNG bytes with the requested filename extension; it does not produce animated GIFs, vector SVG markup, or multi-size ICO bundles (use Favicon Generator for true ICO packages or SVG Editor for vector SVG editing).
+- Drawing GIF onto Canvas keeps only a static frame; drawing SVG onto Canvas rasterizes vector paths.
+- Transparency is not preserved when exporting to JPG or BMP, and Canvas re-export typically drops EXIF metadata.
+
+## Policy & Contact
+
+- [About](https://image.toolconv.com/en/about/)
+- [Privacy Policy](https://image.toolconv.com/en/privacy/)
+- [Terms of Service](https://image.toolconv.com/en/terms/)
+- [Contact](https://image.toolconv.com/en/contact/) — support@toolconv.com
+- Sibling sites: https://toolconv.com, https://pdf.toolconv.com, https://unit.toolconv.com

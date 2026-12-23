@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { CONVERSION_PAIRS } from '@/data/formats';
 import { localeCodes, loadTranslations } from '@/i18n';
 import { generateSoftwareApplicationSchema, generateFAQSchema, generateBreadcrumbSchema } from '@/lib/jsonld';
+import { getConverterPageContent } from '@/lib/convert-content';
 import { ConverterPageClient } from './ConverterPageClient';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://image.toolconv.com';
@@ -71,19 +72,18 @@ export default async function LocaleConverterPage({
   if (!pair) notFound();
 
   const t = await loadTranslations(locale);
+  const pageContent = getConverterPageContent(pair.from, pair.to, locale);
 
-  // JSON-LD schemas
+  // JSON-LD schemas（FAQ 与页面可见 FAQ 内容保持一致）
   const softwareSchema = generateSoftwareApplicationSchema(
     `${pair.from.name} ${t.converter.title} ${pair.to.name} ${t.converter.convertBtn.replace(t.converter.title, '').trim()}`,
     `${t.converter.description}`,
     `/${locale}/convert/${slug}`,
     locale
   );
-  const faqSchema = generateFAQSchema([
-    { question: t.faq.free.q, answer: t.faq.free.a },
-    { question: t.faq.upload.q, answer: t.faq.upload.a },
-    { question: t.faq.formats.q, answer: t.faq.formats.a },
-  ]);
+  const faqSchema = generateFAQSchema(
+    pageContent.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+  );
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: t.common.siteName, url: `/${locale}` },
     { name: t.nav.convert, url: `/${locale}/convert` },
