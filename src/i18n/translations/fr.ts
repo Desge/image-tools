@@ -357,7 +357,7 @@ const fr: Translations = {
       description: 'Guides pas à pas et tutoriels pour l\'édition, la conversion et l\'optimisation d\'images.',
     },
     'how-to-compress-images': {
-      title: 'Comment Compresser des Images en Ligne Gratuitement',
+      title: 'Compresser des Images en Ligne Gratuitement',
       description: 'Apprenez à réduire la taille des fichiers image sans perte de qualité.',
       keywords: ['compresser images gratuit', 'compresser une image', 'réduire taille image', 'guide compression', 'optimiser images web'],
       content: `## Introduction

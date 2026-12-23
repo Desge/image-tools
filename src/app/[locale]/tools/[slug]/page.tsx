@@ -10,10 +10,8 @@ import { getToolGuideContent } from '@/lib/tool-content';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://image.toolconv.com';
 const ROOT_SITE_URL = 'https://toolconv.com';
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
-const OG_IMAGE_DARK = `${SITE_URL}/og-image-dark.png`;
 const OG_MEDIA = [
   { url: OG_IMAGE, width: 1200, height: 630 },
-  { url: `${OG_IMAGE_DARK}?theme=dark`, width: 1200, height: 630 },
 ];
 
 // 13 个工具详情页权威归并到根站 toolconv.com 的 slug 映射
@@ -111,7 +109,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: `${title} — ${t.common.seoTitleSuffix}`,
       description: desc,
-      images: [OG_IMAGE, `${OG_IMAGE_DARK}?theme=dark`],
+      images: [OG_IMAGE],
     },
   };
 }

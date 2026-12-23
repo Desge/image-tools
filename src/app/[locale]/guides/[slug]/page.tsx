@@ -39,11 +39,12 @@ export async function generateMetadata({
   const t = await loadTranslations(locale);
   const gt = getGuideTranslation(t, slug);
   const content = gt || guide;
-  const title = content.title;
+  const seoTitle = gt ? gt.title : (guide.seoTitle || guide.title);
   const desc = content.description;
+  const fullTitle = `${seoTitle} | ${t.common.siteName}`;
 
   return {
-    title: `${title} — ${t.common.seoTitleSuffix}`,
+    title: fullTitle,
     description: desc,
     keywords: content.keywords,
     alternates: {
@@ -54,7 +55,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${title} — ${t.common.seoTitleSuffix}`,
+      title: fullTitle,
       description: desc,
       siteName: 'ImageTools',
       url: `${SITE_URL}/${locale}/guides/${slug}/`,

@@ -28,7 +28,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await loadTranslations(locale);
   return {
-    title: `${t.guides.meta.title} — ${t.common.seoTitleSuffix}`,
+    title: `${t.guides.meta.title} | ${t.common.siteName}`,
     description: t.guides.meta.description,
     alternates: {
       canonical: `${SITE_URL}/${locale}/guides/`,
@@ -38,7 +38,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${t.guides.meta.title} — ${t.common.seoTitleSuffix}`,
+      title: `${t.guides.meta.title} | ${t.common.siteName}`,
       description: t.guides.meta.description,
       siteName: 'ImageTools',
       url: `${SITE_URL}/${locale}/guides/`,

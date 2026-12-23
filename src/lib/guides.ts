@@ -5,6 +5,8 @@
 export interface GuideMeta {
   slug: string;
   title: string;
+  /** 可选 SEO 标题（不包含品牌后缀），用于保证 <title> 不超过 60 字符 */
+  seoTitle?: string;
   description: string;
   label: string;
   keywords: string[];
@@ -108,6 +110,7 @@ Metadata removal does not hide visible information inside the picture. Street si
   {
     slug: 'jpg-png-webp-avif-guide',
     title: 'JPG vs PNG vs WebP vs AVIF: Which Image Format Should You Use?',
+    seoTitle: 'JPG vs PNG vs WebP vs AVIF Format Guide',
     description:
       'A practical guide to choosing image formats for websites, social posts, screenshots, icons, and photo-heavy pages.',
     label: 'FMT',
@@ -141,6 +144,7 @@ When converting client or unpublished images, prefer a local browser converter. 
   {
     slug: 'best-image-sizes-for-social-and-web',
     title: 'Best Image Sizes for Websites, Social Posts, and Thumbnails',
+    seoTitle: 'Best Image Sizes for Web & Social Media',
     description:
       'Common image dimensions for blog covers, product cards, YouTube thumbnails, Instagram posts, and Open Graph previews.',
     label: 'SIZE',
@@ -172,6 +176,7 @@ Do not use one exported size for every placement. A full-width hero, a small car
   {
     slug: 'how-image-compression-affects-quality',
     title: 'How Image Compression Affects Quality and File Size',
+    seoTitle: 'How Image Compression Affects Quality',
     description:
       'Learn how quality sliders, resizing, chroma detail, and output formats change the final look and weight of an image.',
     label: 'QLTY',
@@ -230,6 +235,7 @@ Brand marks, unreleased logos, and client assets can be sensitive. Browser-side 
   {
     slug: 'how-to-beautify-screenshots-for-guides',
     title: 'How to Beautify Screenshots for Guides and Product Pages',
+    seoTitle: 'How to Beautify Screenshots for Guides',
     description:
       'Turn plain screenshots into polished guide images with padding, background, rounded corners, and export settings.',
     label: 'SHOT',

@@ -8,10 +8,8 @@ const SITE_NAME = 'ImageTools';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://image.toolconv.com';
 const TAGLINE = 'Free online image tools — 100% browser-side, zero upload, no signup.';
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
-const OG_IMAGE_DARK = `${SITE_URL}/og-image-dark.png`;
 const OG_MEDIA = [
   { url: OG_IMAGE, width: 1200, height: 630 },
-  { url: `${OG_IMAGE_DARK}?theme=dark`, width: 1200, height: 630 },
 ];
 
 /** 为工具页面生成 Metadata */
@@ -43,7 +41,7 @@ export function generateToolMeta(tool: ToolMeta, locale: string = 'en'): Metadat
       card: 'summary_large_image',
       title,
       description,
-      images: [OG_IMAGE, `${OG_IMAGE_DARK}?theme=dark`],
+      images: [OG_IMAGE],
     },
   };
 }
@@ -73,7 +71,7 @@ export function generateHomeMeta(locale: string = 'en'): Metadata {
       card: 'summary_large_image',
       title: `${SITE_NAME} — Free Online Image Tools`,
       description: TAGLINE,
-      images: [OG_IMAGE, `${OG_IMAGE_DARK}?theme=dark`],
+      images: [OG_IMAGE],
     },
   };
 }
@@ -108,7 +106,7 @@ export function generateConvertMeta(fromLabel: string, toLabel: string, locale: 
       card: 'summary_large_image',
       title,
       description,
-      images: [OG_IMAGE, `${OG_IMAGE_DARK}?theme=dark`],
+      images: [OG_IMAGE],
     },
   };
 }

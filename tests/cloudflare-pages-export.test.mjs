@@ -357,3 +357,64 @@ test('源码所有 next/link 导入均收口至 AppLink，且静态 HTML 保留�
   const rootHtml = readFileSync(path.join(OUT_DIR, 'index.html'), 'utf8');
   assert.match(rootHtml, /<a\b[^>]*href="\/en\/"/);
 });
+
+test('所有页面最多仅包含一个 og:image，且首页与指南页 title ≤ 60、description ≤ 160', () => {
+  const htmlFiles = walkFiles(OUT_DIR).filter((file) => file.endsWith('.html'));
+  const locales = ['en', 'zh', 'es', 'ja', 'fr', 'de', 'pt', 'ko', 'ru', 'ar', 'hi', 'it'];
+
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    const rel = path.relative(OUT_DIR, file);
+    const ogImages = [...html.matchAll(/<meta\s+property="og:image"\s+content="([^"]+)"/g)];
+    assert.ok(ogImages.length <= 1, `${rel} 存在重复 og:image (${ogImages.length})`);
+
+    if (ogImages.length === 1) {
+      const ogWidths = [...html.matchAll(/<meta\s+property="og:image:width"\s+content="([^"]+)"/g)];
+      const ogHeights = [...html.matchAll(/<meta\s+property="og:image:height"\s+content="([^"]+)"/g)];
+      assert.equal(ogWidths.length, 1, `${rel} og:image:width 数量不为 1`);
+      assert.equal(ogHeights.length, 1, `${rel} og:image:height 数量不为 1`);
+    }
+
+    const twitterImages = [...html.matchAll(/<meta\s+name="twitter:image"\s+content="([^"]+)"/g)];
+    assert.ok(twitterImages.length <= 1, `${rel} 存在重复 twitter:image (${twitterImages.length})`);
+  }
+
+  for (const locale of locales) {
+    const checkPages = [
+      path.join(OUT_DIR, locale, 'index.html'),
+      path.join(OUT_DIR, locale, 'guides', 'index.html'),
+    ];
+    const guideDir = path.join(OUT_DIR, locale, 'guides');
+    for (const entry of readdirSync(guideDir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        checkPages.push(path.join(guideDir, entry.name, 'index.html'));
+      }
+    }
+
+    for (const pagePath of checkPages) {
+      const html = readFileSync(pagePath, 'utf8');
+      const rel = path.relative(OUT_DIR, pagePath);
+      const rawTitle = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+      const title = rawTitle
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'");
+      assert.ok(title.length > 0 && title.length <= 60, `${rel} title 超长 (${title.length}): ${title}`);
+      assert.ok(title.includes('ImageTools'), `${rel} title 缺少品牌 ImageTools: ${title}`);
+
+      const rawDesc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? '';
+      const desc = rawDesc
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'");
+      assert.ok(desc.length > 0 && desc.length <= 160, `${rel} description 超长 (${desc.length}): ${desc}`);
+
+      const ogImages = [...html.matchAll(/<meta\s+property="og:image"\s+content="([^"]+)"/g)];
+      assert.equal(ogImages.length, 1, `${rel} 应恰好包含 1 个 og:image`);
+    }
+  }
+});

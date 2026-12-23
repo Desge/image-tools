@@ -35,14 +35,13 @@ export async function generateMetadata({
       type: 'website',
       images: [
         { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630 },
-        { url: `${SITE_URL}/og-image-dark.png?theme=dark`, width: 1200, height: 630 },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title: t.common.siteName,
       description: t.common.seoDescription,
-      images: [`${SITE_URL}/og-image.png`, `${SITE_URL}/og-image-dark.png?theme=dark`],
+      images: [`${SITE_URL}/og-image.png`],
     },
   };
 }
